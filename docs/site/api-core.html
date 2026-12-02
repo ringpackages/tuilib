@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kernel and events · TUILib</title>
+<meta name="description" content="The terminal layer, the event loop and the events.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">T</span>TUILib<small>Terminal User Interface for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-core.html" class="cur">Kernel and events</a>
+<a href="api-widgets.html">Widgets</a>
+<a href="api-containers.html">Windows, tabs and menus</a>
+</nav>
+<main>
+<article>
+<h1>Kernel and events</h1><p class="lead">The terminal layer, the event loop and the events.</p>
+<h2 id="constants">Constants<a class="anchor" href="#constants">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Constant</th><th>Value</th><th>Description</th></tr></thead><tbody><tr><td><code>TUI_EVENT_KEYBOARD</code></td><td>"keyboard"</td><td>Keyboard event type (<code>TUIEvent.cType</code>)</td></tr><tr><td><code>TUI_EVENT_MOUSE</code></td><td>"mouse"</td><td>Mouse event type</td></tr><tr><td><code>TUI_MENUITEM_NORMAL</code></td><td>"normal"</td><td>Normal menu item (<code>TUIMenuItem.cItemType</code>)</td></tr><tr><td><code>TUI_MENUITEM_CHECKBOX</code></td><td>"checkbox"</td><td>Check box menu item</td></tr><tr><td><code>TUI_MENUITEM_SEPARATOR</code></td><td>"separator"</td><td>Separator line</td></tr><tr><td><code>TUI_MENUITEM_SUBMENU</code></td><td>"submenu"</td><td>Item that opens a submenu</td></tr><tr><td><code>TUI_MOUSE_PRESS</code></td><td>1</td><td>Mouse button pressed (<code>TUIEvent.nAction</code>)</td></tr><tr><td><code>TUI_MOUSE_RELEASE</code></td><td>2</td><td>Mouse button released</td></tr><tr><td><code>TUI_MOUSE_MOVE</code></td><td>3</td><td>Mouse moved without a button</td></tr><tr><td><code>TUI_MOUSE_DRAG</code></td><td>4</td><td>Mouse moved with a button down</td></tr><tr><td><code>TUI_MOUSE_WHEELUP</code>, <code>TUI_MOUSE_WHEELDOWN</code></td><td>5, 6</td><td>Mouse wheel (Linux/macOS)</td></tr><tr><td><code>TUI_BUTTON_NONE</code>, <code>TUI_BUTTON_LEFT</code>, <code>TUI_BUTTON_RIGHT</code>, <code>TUI_BUTTON_MIDDLE</code></td><td>0, 1, 2, 3</td><td>Mouse button (<code>TUIEvent.nButton</code>)</td></tr><tr><td><code>TUI_KEY_BACKSPACE</code>, <code>TUI_KEY_TAB</code></td><td>8, 9</td><td>Key codes</td></tr><tr><td><code>TUI_ESCAPE_WAIT</code></td><td>30</td><td>Linux/macOS: milliseconds to wait for the rest of an escape sequence before reporting ESC</td></tr></tbody></table></div>
+<h2 id="tuikernel-class">TUIKernel Class<a class="anchor" href="#tuikernel-class">#</a></h2>
+<p>Terminal abstraction layer over RogueUtil. Creating the kernel hides the cursor and disables the echo of typed characters (on Linux/macOS it also switches the terminal to read the keys one by one).</p>
+<h3 id="screen-and-colors">Screen and Colors<a class="anchor" href="#screen-and-colors">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>clear()</code></td><td>Clear the screen</td></tr><tr><td><code>getRows()</code> / <code>getCols()</code></td><td>Terminal size (rows and columns)</td></tr><tr><td><code>gotoXY(nX, nY)</code></td><td>Move the cursor</td></tr><tr><td><code>printAt(nX, nY, cText)</code></td><td>Print text at a position</td></tr><tr><td><code>setTermColor(nFg, nBg)</code></td><td>Set the foreground and background colors (all 16 colors on every platform; on Linux/macOS it sends the ANSI codes because RogueUtil supports only 8 background colors there)</td></tr><tr><td><code>resetTermColor()</code></td><td>Reset the colors</td></tr><tr><td><code>setDefaultColors(nFg, nBg)</code></td><td>Colors used by <code>clearRegion()</code> (default: white on black)</td></tr><tr><td><code>setCursorVisible(lVisible)</code></td><td>Show or hide the cursor</td></tr><tr><td><code>setTitle(cTitle)</code></td><td>Set the console window title</td></tr><tr><td><code>restoreTerminal()</code></td><td>Disable the mouse, clear the screen and restore the colors, cursor, echo and terminal settings (call it before the program ends)</td></tr><tr><td><code>flush()</code></td><td>Send the buffered output to the terminal (Linux/macOS buffer the output; <code>sleep()</code> and the event loops flush it)</td></tr></tbody></table></div>
+<h3 id="drawing">Drawing<a class="anchor" href="#drawing">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>drawRect(nX, nY, nSizeW, nSizeH)</code></td><td>Draw a box using <code>+</code>, <code>-</code> and <code>|</code> (the inside is filled with spaces)</td></tr><tr><td><code>drawBox(nX, nY, nSizeW, nSizeH, nChar)</code></td><td>Draw a box border using one character code</td></tr><tr><td><code>fillRect(nX, nY, nSizeW, nSizeH, nChar)</code></td><td>Fill an area with one character code</td></tr><tr><td><code>fixedWidth(cText, nSize)</code></td><td>Return the text padded with spaces or cut to exactly <code>nSize</code> characters</td></tr><tr><td><code>rectanglesIntersect(nX1, nY1, nW1, nH1, nX2, nY2, nW2, nH2)</code></td><td>Check if two rectangles intersect</td></tr></tbody></table></div>
+<h3 id="keyboard-mouse-and-time">Keyboard, Mouse and Time<a class="anchor" href="#keyboard-mouse-and-time">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>pollEvent()</code></td><td>Return the next keyboard or mouse event (<code>TUIEvent</code>), or <code>NULL</code> if there is no input (doesn't wait)</td></tr><tr><td><code>checkKeyHit()</code></td><td>Return true if input (keyboard or mouse) is waiting</td></tr><tr><td><code>getKey()</code></td><td>Wait for a key and return its code (mouse events are skipped)</td></tr><tr><td><code>getChar()</code> / <code>nbGetch()</code></td><td>RogueUtil <code>getch()</code> and non-blocking <code>getch()</code> (raw bytes; prefer <code>pollEvent()</code>)</td></tr><tr><td><code>waitForKey(cMessage)</code></td><td>Print a message and wait for any key</td></tr><tr><td><code>enableEcho()</code> / <code>disableEcho()</code></td><td>Show or hide the typed characters</td></tr><tr><td><code>enableMouse()</code> / <code>disableMouse()</code></td><td>Enable or disable mouse events (<code>lMouseEnabled</code>); on Linux/macOS this also switches to/from the alternate screen and clears it</td></tr><tr><td><code>sleep(nMilliseconds)</code></td><td>Flush the output and wait</td></tr></tbody></table></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Custom event loop</span>
+<span class="k">while</span> <span class="k">true</span>
+	oAppEvent = oAppKernel.<span class="f">pollEvent</span>()
+	<span class="k">if</span> oAppEvent = <span class="k">NULL</span>
+		oAppKernel.<span class="f">sleep</span>(<span class="n">1</span>)
+		<span class="k">loop</span>
+	<span class="k">ok</span>
+	<span class="k">if</span> oAppEvent.cType = TUI_EVENT_KEYBOARD
+		<span class="k">if</span> oAppEvent.nKey = KEY_ESCAPE <span class="k">exit</span> <span class="k">ok</span>
+	<span class="k">but</span> oAppEvent.nAction = TUI_MOUSE_PRESS <span class="k">and</span> oAppEvent.nButton = TUI_BUTTON_LEFT
+		oAppKernel.<span class="f">printAt</span>(oAppEvent.nX, oAppEvent.nY, <span class="s">"*"</span>)
+	<span class="k">ok</span>
+<span class="k">end</span></code></pre></div>
+<p>On Windows the mouse is read from the console state, and the changes are reported as press, release, move and drag events. On Linux/macOS the terminal sends the keys and the mouse reports as escape sequences: <code>pollEvent()</code> decodes them (function keys, Home/End, Page Up/Down, Insert/Delete, keys with modifiers, and the SGR, urxvt and X10 mouse reports), so mouse movements never reach the widgets as typed keys and unknown sequences are ignored instead of being read as ESC.</p>
+<h3 id="screen-widgets">Screen Widgets<a class="anchor" href="#screen-widgets">#</a></h3>
+<p>Screen widgets are redrawn when a menu closes over them (used by the menu bar).</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>registerScreenWidget(oWidget)</code></td><td>Register a widget</td></tr><tr><td><code>unregisterScreenWidget(oWidget)</code></td><td>Remove a widget</td></tr><tr><td><code>clearScreenWidgets()</code></td><td>Remove all the widgets</td></tr><tr><td><code>clearRegion(nRegionX, nRegionY, nRegionW, nRegionH)</code></td><td>Fill an area with the default background color</td></tr><tr><td><code>redrawRegion(nRegionX, nRegionY, nRegionW, nRegionH)</code></td><td>Redraw the visible screen widgets that intersect an area</td></tr></tbody></table></div>
+<h2 id="tuieventmanager-class">TUIEventManager Class<a class="anchor" href="#tuieventmanager-class">#</a></h2>
+<p>The main event loop. Create it with <code>new TUIEventManager(oKernel)</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>registerWidget(oWidget)</code></td><td>Add a widget to the TAB order and mouse handling</td></tr><tr><td><code>unregisterWidget(oWidget)</code></td><td>Remove a widget</td></tr><tr><td><code>clearWidgets()</code></td><td>Remove all the widgets and clear the focus</td></tr><tr><td><code>setFocus(oWidget)</code></td><td>Focus a widget (<code>NULL</code> to clear the focus)</td></tr><tr><td><code>focusNext()</code></td><td>Move the focus to the next visible, focusable widget</td></tr><tr><td><code>setMenuBar(oMenuBar)</code></td><td>Use a menu bar (F2 or a click opens it); <code>NULL</code> removes it</td></tr><tr><td><code>setTabControl(oTabControl)</code></td><td>Use a tab control (F3 switches pages, TAB moves between the page widgets); <code>NULL</code> removes it</td></tr><tr><td><code>setStatusBar(oLabel)</code></td><td>Use a label as the status bar; <code>NULL</code> removes it</td></tr><tr><td><code>setStatus(cText)</code></td><td>Show a text in the status bar</td></tr><tr><td><code>setOnKeyboard(cHandler)</code></td><td>Custom keyboard handler <code>func oEvent { ... }</code>; return true when the key is handled</td></tr><tr><td><code>setOnMouse(cHandler)</code></td><td>Custom mouse handler (left click), same as <code>setOnKeyboard()</code></td></tr><tr><td><code>setOnTimer(cHandler, nInterval)</code></td><td>Call a handler <code>func { ... }</code> every <code>nInterval</code> loop iterations (each iteration waits at least 1 ms); 0 disables it</td></tr><tr><td><code>addEventListener(cEventType, cHandler)</code></td><td>Call <code>func oEvent { ... }</code> after each event of this type</td></tr><tr><td><code>run()</code></td><td>Run the loop until ESC is pressed (or <code>stop()</code> is called)</td></tr><tr><td><code>stop()</code></td><td>End the loop</td></tr><tr><td><code>drawAll()</code></td><td>Draw the visible widgets, the menu bar, the tab control and the status bar</td></tr><tr><td><code>findWidgetAt(nMouseX, nMouseY)</code></td><td>Return the registered widget at a position (<code>NULL</code> if none)</td></tr></tbody></table></div>
+<p>Only left button presses are clicks (mouse moves and releases are ignored). The loop handles the keys in this order: ESC (removes the focus from a tab page widget, otherwise ends the loop), F2 (menu bar), F3 (next tab page), the custom keyboard handler, TAB (next widget), then the focused widget.</p>
+<p>The <code>oFocusedWidget</code> attribute holds the focused widget.</p>
+<h2 id="tuievent-class">TUIEvent Class<a class="anchor" href="#tuievent-class">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Attribute</th><th>Description</th></tr></thead><tbody><tr><td><code>cType</code></td><td><code>TUI_EVENT_KEYBOARD</code> or <code>TUI_EVENT_MOUSE</code></td></tr><tr><td><code>nKey</code></td><td>Key code (keyboard events)</td></tr><tr><td><code>cChar</code></td><td>Character (keyboard events)</td></tr><tr><td><code>nX</code>, <code>nY</code></td><td>Mouse position</td></tr><tr><td><code>nAction</code></td><td>Mouse action (<code>TUI_MOUSE_*</code>)</td></tr><tr><td><code>nButton</code></td><td>Mouse button (<code>TUI_BUTTON_*</code>)</td></tr><tr><td><code>oTarget</code></td><td>Target widget</td></tr><tr><td><code>vData</code></td><td>Extra data (true for a left click)</td></tr></tbody></table></div>
+<div class="pager"><a href="samples.html"><small>Previous</small>Samples</a><a class="next" href="api-widgets.html"><small>Next</small>Widgets</a></div>
+<footer class="site">TUILib - Terminal User Interface for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,2312 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>TUILib documentation</title>
+<base href="../"><link rel="stylesheet" href="assets/style.css"><style>
+@page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+:root { --side: 0px; }
+html { scroll-padding-top: 0; font-size: 15px; }
+body { background: #fff; color: #1e2030; font-size: 15px; line-height: 1.55; }
+main { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+article { max-width: none !important; }
+.part { break-before: page; }
+.part h1 { break-after: avoid; }
+@page cover { size: A4; margin: 0; }
+.cover { page: cover; width: 210mm; height: 296.5mm; overflow: hidden; margin: 0; padding: 0; background: #0f0a30; }
+.cover svg { display: block; width: 210mm; height: 296.5mm; }
+.doc-contents { break-before: page; }
+.doc-contents h2 { margin-top: 18px; font-size: 18px; border: 0; }
+.doc-contents ol { margin: 4px 0 0 0; padding: 0; list-style: none; columns: 2; column-gap: 24px; }
+.doc-contents li { break-inside: avoid; }
+.anchor, .copy, .copy-btn, button { display: none !important; }
+pre { white-space: pre-wrap !important; word-break: break-word; font-size: 11.5px !important; max-height: none !important; overflow: visible !important; }
+pre code { white-space: pre-wrap !important; }
+.tablewrap { overflow: visible !important; border: 1px solid #d9dcea; }
+table { width: 100% !important; max-width: 100% !important; table-layout: auto; font-size: 12.5px; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+th, td { word-break: normal; overflow-wrap: break-word; min-width: 0; }
+td:first-child, th:first-child { hyphens: none; }
+td code, th code, td pre { white-space: pre-wrap !important; word-break: normal; overflow-wrap: break-word; }
+.gallery { display: block !important; margin: 10px 0 !important; }
+.item { display: block !important; break-inside: auto; margin: 0 0 16px; box-shadow: none !important; overflow: visible !important; }
+.item .pic { display: block !important; text-align: center; min-height: 0 !important; padding: 12px !important; }
+.item .pic img { max-height: 170px !important; width: auto; box-shadow: 0 1px 4px rgba(0,0,0,.25) !important; }
+.item .info { padding: 10px 14px 12px; }
+.item details { display: block; margin-top: 8px; }
+.item details summary { display: none; }
+.item .pic, .item .info h3, .item .info p, .item .run { break-inside: avoid; break-after: avoid; }
+img { max-width: 100%; break-inside: avoid; }
+figure, .shot { break-inside: avoid; }
+h1, h2, h3 { break-after: avoid; }
+.callout { break-inside: avoid; }
+/* the closing Next / Where to go next section is small, so that it stays on the page of the text before it */
+article h2[id$='-next'], article h2[id$='-where-to-go-next'] { font-size: 1.15rem; margin: 22px 0 6px; padding-top: 0; }
+article h2[id$='-next']::before, article h2[id$='-where-to-go-next']::before { margin-bottom: 10px; }
+.code.keep { break-inside: avoid; }
+.code .bar { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+.stattable th { font-size: 8.5px !important; letter-spacing: 0 !important; word-break: normal !important; overflow-wrap: normal !important; text-align: center; }
+.stattable td { font-size: 17px; text-align: center; }
+/* nothing may be wider than the page: one wide element makes the browser shrink every page of the PDF */
+pre, pre code, #p-api td code, #p-api td { overflow-wrap: anywhere !important; word-break: break-word; }
+h1, h2, h3, h4 { overflow-wrap: anywhere; word-break: break-word; }
+.apipart h1 { font-size: 22px; }
+.doc-contents li, .doc-contents a { overflow-wrap: anywhere; }
+#p-api td:last-child code { white-space: pre-wrap; }
+.apipart table { font-size: 10px; }
+.apipart table.api td:first-child, .apipart table.api th:first-child { width: 38mm; min-width: 38mm; }
+.apipart td code, .apipart th code, .apipart p code, .apipart summary code { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+.apipart td code { color: #2a2160; }
+.apipart tr, .apipart td, .apipart th { background: none !important; }
+.apipart .tablewrap { border: 0 !important; border-top: 1px solid #d9dcea !important; border-radius: 0 !important; box-shadow: none !important; }
+.apipart .chips { font-size: 9.5px; line-height: 1.35; }
+.apipart details.cls { margin: 0 0 6px; }
+.apipart details.cls > summary { font-size: 13px; font-weight: 700; margin: 12px 0 2px; border-top: 1px solid #d9dcea; padding-top: 6px; break-after: avoid; list-style: none; }
+.apipart h4 { margin: 8px 0 3px; font-size: 11px; break-after: avoid; }
+.apipart p { margin: 2px 0; font-size: 10.5px; }
+.cardtable td.cardname { width: 32%; font-weight: 600; }
+.cards { display: block !important; }
+.cards .card { display: block !important; margin: 2px 0; padding: 2px 0; box-shadow: none !important; border: 0 !important; background: none !important; }
+.hero .btns { display: none; }
+.pager, footer.site { display: none !important; }
+.plaincover { height: 296.5mm; box-sizing: border-box; padding: 90mm 24mm 0; color: #fff; background: linear-gradient(160deg,#0f0a30,#271a72 55%,#4a31b8); }
+.plaincover h1 { font-size: 46px; margin: 0 0 8px; color: #fff; border: 0; }
+.plaincover p { font-size: 20px; margin: 0 0 24px; color: #cfd3ff; }
+.plaincover small { font-size: 13px; color: #aab; }
+</style></head><body>
+<section class="cover"><div class="plaincover"><h1>TUILib</h1><p>Terminal User Interface for Ring</p><small>Terminal User Interface widgets for the Ring programming language: windows, menus, a data grid, a tree view and a window manager that run inside the console, using RogueUtil</small></div></section>
+<section class="doc-contents"><h1>Contents</h1><h2>Start</h2><ol><li><a href="#p-index">Overview</a></li><li><a href="#p-getting-started">Getting started</a></li><li><a href="#p-samples">Samples</a></li></ol><h2>API reference</h2><ol><li><a href="#p-api-core">Kernel and events</a></li><li><a href="#p-api-widgets">Widgets</a></li><li><a href="#p-api-containers">Windows, tabs and menus</a></li></ol></section>
+<main><section class="part" id="p-index"><article>
+
+<h2 id="p-index-introduction">Introduction<a class="anchor" href="#p-index-introduction">#</a></h2>
+<p>TUILib is a Terminal User Interface (TUI) library written in Ring. It provides windows, widgets, menus, tab pages, a data grid, a tree view and a window manager that run inside the console.</p>
+<p>It uses the RogueUtil extension (distributed with Ring) for the screen, colors, keyboard and mouse, and works on Windows, Linux, and macOS (in terminals that support xterm mouse reporting, such as GNOME Terminal, Konsole, xterm, iTerm2 and Terminal.app).</p>
+<h2 id="p-index-features">Features<a class="anchor" href="#p-index-features">#</a></h2>
+<ul><li>Event manager with keyboard focus (TAB), mouse clicks, custom handlers and a timer</li><li>Widgets: label, button, text box, multi-line edit box, check box, list box, combo box, rectangle</li><li>Progress bar, spinner, horizontal and vertical scroll bars</li><li>Data grid with column headers, row numbers and in-place cell editing</li><li>Tree view with expandable nodes</li><li>Tab control with child widgets on each page</li><li>Menu bar with drop-down menus, shortcuts, check box items, separators and nested submenus</li><li>Window manager: movable, resizable windows with minimize, maximize and close buttons</li><li>Mouse support (click to focus, select, drag and resize, menu hover)</li><li>The same keyboard and mouse events on Windows, Linux and macOS (<code>TUIKernel.pollEvent()</code>)</li><li>Redraws only the changed parts of the screen to reduce flicker</li></ul>
+<h2 id="p-index-where-to-go-next">Where to go next<a class="anchor" href="#p-index-where-to-go-next">#</a></h2>
+<ul><li><a href="#p-getting-started">Getting started</a>: install, screenshots, the first program and notes.</li><li><a href="#p-samples">Samples</a>: the 9 programs of the package.</li><li>API reference: <a href="#p-api-core">Kernel and events</a>, <a href="#p-api-widgets">Widgets</a>, <a href="#p-api-containers">Windows, tabs and menus</a>.</li></ul>
+<h2 id="p-index-license">License<a class="anchor" href="#p-index-license">#</a></h2>
+<p>MIT License.</p>
+<div class="pager"><span></span><a class="next" href="#p-getting-started"><small>Next</small>Getting started</a></div>
+<footer class="site">TUILib - Terminal User Interface for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-getting-started"><article>
+<h1>Getting started</h1><p class="lead">Install the package, see what it makes and write the first program.</p>
+<h2 id="p-getting-started-install">Install<a class="anchor" href="#p-getting-started-install">#</a></h2>
+<p>Install the package with <strong>RingPM</strong>, the Ring package manager, in one step:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>ringpm install tuilib from ringpackages</code></pre></div>
+<p>The package needs the RogueUtil extension (<code>ringrogueutil</code>), which is installed with it.</p>
+<h2 id="p-getting-started-screen-shots">Screen shots<a class="anchor" href="#p-getting-started-screen-shots">#</a></h2>
+<figure class="shot"><img src="img/tuilib_shot1.png" alt="Screen Shot 1"><figcaption>Screen Shot 1</figcaption></figure>
+<figure class="shot"><img src="img/tuilib_shot2.png" alt="Screen Shot 2"><figcaption>Screen Shot 2</figcaption></figure>
+<figure class="shot"><img src="img/tuilib_shot3.png" alt="Screen Shot 3"><figcaption>Screen Shot 3</figcaption></figure>
+<figure class="shot"><img src="img/tuilib_shot4.png" alt="Screen Shot 4"><figcaption>Screen Shot 4</figcaption></figure>
+<figure class="shot"><img src="img/tuilib_shot5.png" alt="Screen Shot 5"><figcaption>Screen Shot 5</figcaption></figure>
+<figure class="shot"><img src="img/tuilib_shot6.png" alt="Screen Shot 6"><figcaption>Screen Shot 6</figcaption></figure>
+<h2 id="p-getting-started-quick-start">Quick start<a class="anchor" href="#p-getting-started-quick-start">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"tuilib.ring"</span>
+
+<span class="c"># Global variables (used by the event handlers)</span>
+oAppKernel = <span class="k">NULL</span>
+oAppTxtName = <span class="k">NULL</span>
+oAppStatusBar = <span class="k">NULL</span>
+
+oAppKernel = <span class="k">new</span> <span class="t">TUIKernel</span>()
+oAppKernel.<span class="f">clear</span>()
+oAppKernel.<span class="f">enableMouse</span>()
+oAppEventManager = <span class="k">new</span> <span class="t">TUIEventManager</span>(oAppKernel)
+
+oAppWindow = <span class="k">new</span> <span class="t">TUIWindow</span>(oAppKernel, <span class="n">2</span>, <span class="n">2</span>, <span class="n">50</span>, <span class="n">10</span>, <span class="s">"Hello - ESC: Exit"</span>)
+
+oAppLabel = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">4</span>, <span class="n">4</span>, <span class="n">10</span>, <span class="n">1</span>)
+oAppLabel.<span class="f">setText</span>(<span class="s">"Name:"</span>)
+
+oAppTxtName = <span class="k">new</span> <span class="t">TUITextBox</span>(oAppKernel, <span class="n">12</span>, <span class="n">4</span>, <span class="n">30</span>, <span class="n">1</span>)
+oAppTxtName.<span class="f">setText</span>(<span class="s">"Sample User"</span>)
+
+oAppButton = <span class="k">new</span> <span class="t">TUIButton</span>(oAppKernel, <span class="n">12</span>, <span class="n">6</span>, <span class="n">12</span>, <span class="n">1</span>)
+oAppButton.<span class="f">setText</span>(<span class="s">"Say Hello"</span>)
+oAppButton.<span class="f">setOnClick</span>(<span class="k">func</span> {
+	<span class="f">oAppStatusBar</span>.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Hello, "</span> + oAppTxtName.cText, <span class="n">50</span>))
+	oAppStatusBar.<span class="f">draw</span>()
+})
+
+oAppStatusBar = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">2</span>, <span class="n">12</span>, <span class="n">50</span>, <span class="n">1</span>)
+oAppStatusBar.nFgColor = BLACK
+oAppStatusBar.nBgColor = GREY
+oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"TAB: Next widget | Enter: Click"</span>, <span class="n">50</span>))
+
+oAppWindow.<span class="f">addChild</span>(oAppLabel)
+oAppWindow.<span class="f">addChild</span>(oAppTxtName)
+oAppWindow.<span class="f">addChild</span>(oAppButton)
+oAppWindow.<span class="f">draw</span>()
+oAppStatusBar.<span class="f">draw</span>()
+
+oAppEventManager.<span class="f">registerWidget</span>(oAppTxtName)
+oAppEventManager.<span class="f">registerWidget</span>(oAppButton)
+oAppEventManager.<span class="f">setFocus</span>(oAppTxtName)
+oAppEventManager.<span class="f">run</span>()		<span class="c"># Returns when ESC is pressed</span>
+
+oAppKernel.<span class="f">restoreTerminal</span>()</code></pre></div>
+<h2 id="p-getting-started-notes">Notes<a class="anchor" href="#p-getting-started-notes">#</a></h2>
+<ul><li>Positions are console columns and rows (starting from 1); sizes are in characters</li><li>Each widget takes the kernel as the first parameter: <code>new TUIButton(oKernel, nX, nY, nWidth, nHeight)</code></li><li>Event handlers are anonymous functions (<code>func { ... }</code>); they can't see the local variables of the function that created them, so use global variables for the widgets they change</li><li>Give global variables names that the library doesn't use (the samples use the <code>oApp</code> prefix): a library method that assigns a local variable with the same name would change the global variable</li><li>Container methods (<code>addChild()</code>, <code>registerWidget()</code>, etc.) keep a reference to the widget (not a copy), so pass the widget variable itself, not a list item like <code>[oWidget1, oWidget2][1]</code></li><li>Colors are the RogueUtil color constants: <code>BLACK</code>, <code>BLUE</code>, <code>GREEN</code>, <code>CYAN</code>, <code>RED</code>, <code>MAGENTA</code>, <code>BROWN</code>, <code>GREY</code>, <code>DARKGREY</code>, <code>LIGHTBLUE</code>, <code>LIGHTGREEN</code>, <code>LIGHTCYAN</code>, <code>LIGHTRED</code>, <code>LIGHTMAGENTA</code>, <code>YELLOW</code>, <code>WHITE</code></li><li>Key codes are the RogueUtil key constants (<code>KEY_UP</code>, <code>KEY_ENTER</code>, <code>KEY_F2</code>, etc.) and the character codes; Backspace is <code>TUI_KEY_BACKSPACE</code> (8) and TAB is <code>TUI_KEY_TAB</code> (9) on all platforms</li><li>Call <code>restoreTerminal()</code> before the program ends: on Linux/macOS it also stops the mouse reports and restores the terminal settings</li><li>If a program stops with a runtime error on Linux/macOS, the terminal keeps the program settings (no echo, mouse reports); type <code>reset</code> and press Enter to restore it</li></ul>
+<hr>
+<div class="pager"><a href="#p-index"><small>Previous</small>Overview</a><a class="next" href="#p-samples"><small>Next</small>Samples</a></div>
+<footer class="site">TUILib - Terminal User Interface for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-samples"><article>
+<h1>Samples</h1><p class="lead">The sample programs of the package.</p>
+<p>See the folder <code>samples/UsingTUILib</code>. Each sample name links to its source code in this documentation (below the table) and to the file on GitHub. The samples run in a terminal: <code>ring test01_form.ring</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Sample</th><th>Description</th><th>Code</th></tr></thead><tbody><tr><td><a href="#p-samples-test01formring"><code>test01_form.ring</code></a></td><td>Labels, text boxes, check boxes, list box, combo box, edit box, buttons and rectangles</td><td><a href="https://github.com/ringpackages/tuilib/blob/main/samples/UsingTUILib/test01_form.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test02gridring"><code>test02_grid.ring</code></a></td><td>Data grid with in-place cell editing</td><td><a href="https://github.com/ringpackages/tuilib/blob/main/samples/UsingTUILib/test02_grid.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test03menubarring"><code>test03_menubar.ring</code></a></td><td>Menu bar with shortcuts, check box items, separators and nested submenus</td><td><a href="https://github.com/ringpackages/tuilib/blob/main/samples/UsingTUILib/test03_menubar.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test04windowmanagerring"><code>test04_window_manager.ring</code></a></td><td>Movable, resizable windows on a desktop</td><td><a href="https://github.com/ringpackages/tuilib/blob/main/samples/UsingTUILib/test04_window_manager.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test05treeviewring"><code>test05_treeview.ring</code></a></td><td>Two tree views with custom keyboard and mouse handlers</td><td><a href="https://github.com/ringpackages/tuilib/blob/main/samples/UsingTUILib/test05_treeview.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test06tabcontrolring"><code>test06_tabcontrol.ring</code></a></td><td>Tab control with widgets on each page</td><td><a href="https://github.com/ringpackages/tuilib/blob/main/samples/UsingTUILib/test06_tabcontrol.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test07controlsring"><code>test07_controls.ring</code></a></td><td>Progress bars, spinners and scroll bars (with a timer)</td><td><a href="https://github.com/ringpackages/tuilib/blob/main/samples/UsingTUILib/test07_controls.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test08menubartabsring"><code>test08_menubar_tabs.ring</code></a></td><td>Menu bar and tab control together</td><td><a href="https://github.com/ringpackages/tuilib/blob/main/samples/UsingTUILib/test08_menubar_tabs.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test09demolauncherring"><code>test09_demo_launcher.ring</code></a></td><td>Menu that runs the other samples</td><td><a href="https://github.com/ringpackages/tuilib/blob/main/samples/UsingTUILib/test09_demo_launcher.ring">GitHub</a></td></tr></tbody></table></div>
+<h2 id="p-samples-source-code">Source code<a class="anchor" href="#p-samples-source-code">#</a></h2>
+<h3 id="p-samples-test01formring">test01_form.ring<a class="anchor" href="#p-samples-test01formring">#</a></h3>
+<details open class="src"><summary>samples/UsingTUILib/test01_form.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingTUILib/test01_form.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	TUILib Sample - Form widgets: labels, text boxes, check boxes, list box, combo box, edit box, buttons and rectangles
+	Keys: TAB (next widget), Arrows (interact), Enter/Space (buttons and check boxes), ESC (exit)
+*/</span>
+
+<span class="k">load</span> <span class="s">"tuilib.ring"</span>
+
+<span class="c"># Global variables (used by the button handlers)</span>
+oAppKernel = <span class="k">NULL</span>
+oAppEventManager = <span class="k">NULL</span>
+oAppStatusBar = <span class="k">NULL</span>
+oAppTxtName = <span class="k">NULL</span>
+oAppTxtEmail = <span class="k">NULL</span>
+oAppChk1 = <span class="k">NULL</span>
+oAppChk2 = <span class="k">NULL</span>
+oAppEditComments = <span class="k">NULL</span>
+
+oAppKernel = <span class="k">new</span> <span class="t">TUIKernel</span>()
+oAppKernel.<span class="f">clear</span>()
+oAppKernel.<span class="f">enableMouse</span>()
+oAppEventManager = <span class="k">new</span> <span class="t">TUIEventManager</span>(oAppKernel)
+
+runFormDemo()
+
+oAppKernel.<span class="f">restoreTerminal</span>()
+
+<span class="k">func</span> <span class="f">runFormDemo</span>
+
+	<span class="c"># Create main window</span>
+	oWin = <span class="k">new</span> <span class="t">TUIWindow</span>(oAppKernel, <span class="n">2</span>, <span class="n">2</span>, <span class="n">76</span>, <span class="n">23</span>, <span class="s">"TUILib Form Demo - ESC: Exit"</span>)
+
+	<span class="c"># Create labels</span>
+	oLbl1 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">4</span>, <span class="n">4</span>, <span class="n">30</span>, <span class="n">1</span>)
+	oLbl1.<span class="f">setText</span>(<span class="s">"Name:"</span>)
+
+	oLbl2 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">4</span>, <span class="n">6</span>, <span class="n">30</span>, <span class="n">1</span>)
+	oLbl2.<span class="f">setText</span>(<span class="s">"Email:"</span>)
+
+	<span class="c"># Create text boxes</span>
+	oAppTxtName = <span class="k">new</span> <span class="t">TUITextBox</span>(oAppKernel, <span class="n">12</span>, <span class="n">4</span>, <span class="n">30</span>, <span class="n">1</span>)
+	oAppTxtName.<span class="f">setText</span>(<span class="s">"Sample User"</span>)
+	oAppTxtName.nCursorPos = len(oAppTxtName.cText)
+
+	oAppTxtEmail = <span class="k">new</span> <span class="t">TUITextBox</span>(oAppKernel, <span class="n">12</span>, <span class="n">6</span>, <span class="n">30</span>, <span class="n">1</span>)
+	oAppTxtEmail.<span class="f">setText</span>(<span class="s">"user@example.com"</span>)
+	oAppTxtEmail.nCursorPos = len(oAppTxtEmail.cText)
+
+	<span class="c"># Create check boxes</span>
+	oAppChk1 = <span class="k">new</span> <span class="t">TUICheckBox</span>(oAppKernel, <span class="n">4</span>, <span class="n">8</span>, <span class="n">36</span>, <span class="n">1</span>)
+	oAppChk1.<span class="f">setText</span>(<span class="s">"Subscribe to newsletter"</span>)
+
+	oAppChk2 = <span class="k">new</span> <span class="t">TUICheckBox</span>(oAppKernel, <span class="n">4</span>, <span class="n">9</span>, <span class="n">36</span>, <span class="n">1</span>)
+	oAppChk2.<span class="f">setText</span>(<span class="s">"Accept terms and conditions"</span>)
+	oAppChk2.<span class="f">setChecked</span>(<span class="k">true</span>)
+
+	<span class="c"># Create list box</span>
+	oLbl3 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">45</span>, <span class="n">4</span>, <span class="n">30</span>, <span class="n">1</span>)
+	oLbl3.<span class="f">setText</span>(<span class="s">"Select Country:"</span>)
+
+	oLstCountries = <span class="k">new</span> <span class="t">TUIListBox</span>(oAppKernel, <span class="n">45</span>, <span class="n">5</span>, <span class="n">30</span>, <span class="n">8</span>)
+	oLstCountries.<span class="f">addItem</span>(<span class="s">"Country A"</span>)
+	oLstCountries.<span class="f">addItem</span>(<span class="s">"Country B"</span>)
+	oLstCountries.<span class="f">addItem</span>(<span class="s">"Country C"</span>)
+	oLstCountries.<span class="f">addItem</span>(<span class="s">"Country D"</span>)
+	oLstCountries.<span class="f">addItem</span>(<span class="s">"Country E"</span>)
+	oLstCountries.<span class="f">addItem</span>(<span class="s">"Country F"</span>)
+	oLstCountries.<span class="f">addItem</span>(<span class="s">"Country G"</span>)
+	oLstCountries.nSelectedIndex = <span class="n">1</span>
+
+	<span class="c"># Create combo box</span>
+	oLbl4 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">4</span>, <span class="n">11</span>, <span class="n">30</span>, <span class="n">1</span>)
+	oLbl4.<span class="f">setText</span>(<span class="s">"Preferred Language:"</span>)
+
+	oCmbLanguage = <span class="k">new</span> <span class="t">TUIComboBox</span>(oAppKernel, <span class="n">4</span>, <span class="n">12</span>, <span class="n">30</span>, <span class="n">1</span>)
+	oCmbLanguage.<span class="f">addItem</span>(<span class="s">"English"</span>)
+	oCmbLanguage.<span class="f">addItem</span>(<span class="s">"Arabic"</span>)
+	oCmbLanguage.<span class="f">addItem</span>(<span class="s">"French"</span>)
+	oCmbLanguage.<span class="f">addItem</span>(<span class="s">"German"</span>)
+	oCmbLanguage.<span class="f">addItem</span>(<span class="s">"Spanish"</span>)
+
+	<span class="c"># Create multi-line edit box</span>
+	oLbl5 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">45</span>, <span class="n">14</span>, <span class="n">30</span>, <span class="n">1</span>)
+	oLbl5.<span class="f">setText</span>(<span class="s">"Comments:"</span>)
+
+	oAppEditComments = <span class="k">new</span> <span class="t">TUIEditBox</span>(oAppKernel, <span class="n">45</span>, <span class="n">15</span>, <span class="n">30</span>, <span class="n">5</span>)
+	oAppEditComments.<span class="f">setText</span>(<span class="s">"Enter your comments here..."</span> + nl + <span class="s">"Multiple lines supported!"</span>)
+
+	<span class="c"># Create buttons</span>
+	oBtnSubmit = <span class="k">new</span> <span class="t">TUIButton</span>(oAppKernel, <span class="n">4</span>, <span class="n">16</span>, <span class="n">12</span>, <span class="n">1</span>)
+	oBtnSubmit.<span class="f">setText</span>(<span class="s">"Submit"</span>)
+	oBtnSubmit.<span class="f">setOnClick</span>(<span class="k">func</span> {
+		<span class="f">oAppStatusBar</span>.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Form submitted! Name: "</span> + oAppTxtName.cText + <span class="s">", Email: "</span> + oAppTxtEmail.cText, <span class="n">76</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+
+	oBtnCancel = <span class="k">new</span> <span class="t">TUIButton</span>(oAppKernel, <span class="n">18</span>, <span class="n">16</span>, <span class="n">12</span>, <span class="n">1</span>)
+	oBtnCancel.<span class="f">setText</span>(<span class="s">"Cancel"</span>)
+	oBtnCancel.<span class="f">setOnClick</span>(<span class="k">func</span> {
+		<span class="f">oAppStatusBar</span>.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Form cancelled!"</span>, <span class="n">76</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+
+	oBtnReset = <span class="k">new</span> <span class="t">TUIButton</span>(oAppKernel, <span class="n">32</span>, <span class="n">16</span>, <span class="n">12</span>, <span class="n">1</span>)
+	oBtnReset.<span class="f">setText</span>(<span class="s">"Reset"</span>)
+	oBtnReset.<span class="f">setOnClick</span>(<span class="k">func</span> {
+		<span class="f">oAppTxtName</span>.<span class="f">setText</span>(<span class="s">""</span>)
+		oAppTxtName.nCursorPos = <span class="n">0</span>
+		oAppTxtName.<span class="f">draw</span>()
+		oAppTxtEmail.<span class="f">setText</span>(<span class="s">""</span>)
+		oAppTxtEmail.nCursorPos = <span class="n">0</span>
+		oAppTxtEmail.<span class="f">draw</span>()
+		oAppChk1.<span class="f">setChecked</span>(<span class="k">false</span>)
+		oAppChk1.<span class="f">draw</span>()
+		oAppChk2.<span class="f">setChecked</span>(<span class="k">false</span>)
+		oAppChk2.<span class="f">draw</span>()
+		oAppEditComments.<span class="f">setText</span>(<span class="s">""</span>)
+		oAppEditComments.<span class="f">draw</span>()
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Form reset!"</span>, <span class="n">76</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+
+	<span class="c"># Create info label</span>
+	oLblInfo = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">4</span>, <span class="n">14</span>, <span class="n">38</span>, <span class="n">1</span>)
+	oLblInfo.<span class="f">setText</span>(<span class="s">"TAB: Focus | Arrows: Interact"</span>)
+	oLblInfo.nFgColor = LIGHTGREEN
+
+	<span class="c"># Rectangles - Bottom section</span>
+	oRect1 = <span class="k">new</span> <span class="t">TUIRectangle</span>(oAppKernel, <span class="n">4</span>, <span class="n">18</span>, <span class="n">22</span>, <span class="n">5</span>)
+	oRect1.<span class="f">setBorderStyle</span>(<span class="s">"double"</span>)
+	oRect1.nFgColor = LIGHTMAGENTA
+
+	oRectLabel1 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">6</span>, <span class="n">19</span>, <span class="n">18</span>, <span class="n">1</span>)
+	oRectLabel1.<span class="f">setText</span>(<span class="s">"Rectangle Examples:"</span>)
+	oRectLabel1.nFgColor = WHITE
+
+	oRect1a = <span class="k">new</span> <span class="t">TUIRectangle</span>(oAppKernel, <span class="n">6</span>, <span class="n">20</span>, <span class="n">6</span>, <span class="n">2</span>)
+	oRect1a.<span class="f">setBorderStyle</span>(<span class="s">"single"</span>)
+	oRect1a.nFgColor = LIGHTCYAN
+
+	oRect1b = <span class="k">new</span> <span class="t">TUIRectangle</span>(oAppKernel, <span class="n">13</span>, <span class="n">20</span>, <span class="n">6</span>, <span class="n">2</span>)
+	oRect1b.<span class="f">setBorderStyle</span>(<span class="s">"thick"</span>)
+	oRect1b.nFgColor = YELLOW
+
+	oRect1c = <span class="k">new</span> <span class="t">TUIRectangle</span>(oAppKernel, <span class="n">20</span>, <span class="n">20</span>, <span class="n">5</span>, <span class="n">2</span>)
+	oRect1c.<span class="f">setBorderStyle</span>(<span class="s">"none"</span>)
+	oRect1c.<span class="f">setFilled</span>(<span class="k">true</span>, ascii(<span class="s">"="</span>))
+	oRect1c.nFgColor = LIGHTGREEN
+
+	<span class="c"># Add all controls to window</span>
+	oWin.<span class="f">addChild</span>(oLbl1)
+	oWin.<span class="f">addChild</span>(oLbl2)
+	oWin.<span class="f">addChild</span>(oAppTxtName)
+	oWin.<span class="f">addChild</span>(oAppTxtEmail)
+	oWin.<span class="f">addChild</span>(oAppChk1)
+	oWin.<span class="f">addChild</span>(oAppChk2)
+	oWin.<span class="f">addChild</span>(oLbl3)
+	oWin.<span class="f">addChild</span>(oLstCountries)
+	oWin.<span class="f">addChild</span>(oLbl4)
+	oWin.<span class="f">addChild</span>(oCmbLanguage)
+	oWin.<span class="f">addChild</span>(oLbl5)
+	oWin.<span class="f">addChild</span>(oAppEditComments)
+	oWin.<span class="f">addChild</span>(oBtnSubmit)
+	oWin.<span class="f">addChild</span>(oBtnCancel)
+	oWin.<span class="f">addChild</span>(oBtnReset)
+	oWin.<span class="f">addChild</span>(oLblInfo)
+	oWin.<span class="f">addChild</span>(oRect1)
+	oWin.<span class="f">addChild</span>(oRectLabel1)
+	oWin.<span class="f">addChild</span>(oRect1a)
+	oWin.<span class="f">addChild</span>(oRect1b)
+	oWin.<span class="f">addChild</span>(oRect1c)
+
+	<span class="c"># Draw window (draws all children automatically)</span>
+	oWin.<span class="f">draw</span>()
+
+	<span class="c"># Status bar (outside window)</span>
+	oAppStatusBar = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">2</span>, <span class="n">25</span>, <span class="n">76</span>, <span class="n">1</span>)
+	oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Ready - TAB: Navigate fields | Arrows: Interact | ESC: Exit"</span>, <span class="n">76</span>))
+	oAppStatusBar.nFgColor = BLACK
+	oAppStatusBar.nBgColor = GREY
+	oAppStatusBar.<span class="f">draw</span>()
+
+	<span class="c"># Register the widgets that can receive focus (TAB order)</span>
+	oAppEventManager.<span class="f">registerWidget</span>(oAppTxtName)
+	oAppEventManager.<span class="f">registerWidget</span>(oAppTxtEmail)
+	oAppEventManager.<span class="f">registerWidget</span>(oAppChk1)
+	oAppEventManager.<span class="f">registerWidget</span>(oAppChk2)
+	oAppEventManager.<span class="f">registerWidget</span>(oLstCountries)
+	oAppEventManager.<span class="f">registerWidget</span>(oCmbLanguage)
+	oAppEventManager.<span class="f">registerWidget</span>(oAppEditComments)
+	oAppEventManager.<span class="f">registerWidget</span>(oBtnSubmit)
+	oAppEventManager.<span class="f">registerWidget</span>(oBtnCancel)
+	oAppEventManager.<span class="f">registerWidget</span>(oBtnReset)
+
+	<span class="c"># Set initial focus</span>
+	oAppEventManager.<span class="f">setFocus</span>(oAppTxtName)
+
+	<span class="c"># Run event loop</span>
+	oAppEventManager.<span class="f">run</span>()</code></pre></div></details>
+<h3 id="p-samples-test02gridring">test02_grid.ring<a class="anchor" href="#p-samples-test02gridring">#</a></h3>
+<details open class="src"><summary>samples/UsingTUILib/test02_grid.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingTUILib/test02_grid.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	TUILib Sample - Data grid with in-place cell editing
+*/</span>
+
+<span class="k">load</span> <span class="s">"tuilib.ring"</span>
+
+<span class="c"># Global variables</span>
+oAppKernel = <span class="k">NULL</span>
+oAppEventManager = <span class="k">NULL</span>
+
+oAppKernel = <span class="k">new</span> <span class="t">TUIKernel</span>()
+oAppKernel.<span class="f">clear</span>()
+oAppKernel.<span class="f">enableMouse</span>()
+oAppEventManager = <span class="k">new</span> <span class="t">TUIEventManager</span>(oAppKernel)
+
+runGridDemo()
+
+oAppKernel.<span class="f">restoreTerminal</span>()
+
+<span class="k">func</span> <span class="f">runGridDemo</span>
+
+	<span class="c"># Create main window</span>
+	oWin = <span class="k">new</span> <span class="t">TUIWindow</span>(oAppKernel, <span class="n">2</span>, <span class="n">2</span>, <span class="n">76</span>, <span class="n">23</span>, <span class="s">"Grid/Table Demo - ESC: Exit"</span>)
+
+	<span class="c"># Create grid</span>
+	<span class="c"># Width calculation: border(2) + rowNum(4) + sep(1) + ID(5) + sep(1) + Name(15) + sep(1) + Email(22) + sep(1) + Age(4) + sep(1) + City(10) = 67</span>
+	oGrid = <span class="k">new</span> <span class="t">TUIGrid</span>(oAppKernel, <span class="n">4</span>, <span class="n">4</span>, <span class="n">68</span>, <span class="n">16</span>)
+	oGrid.lShowHeaders = <span class="k">true</span>
+	oGrid.lShowRowNumbers = <span class="k">true</span>
+	oGrid.nRowNumberWidth = <span class="n">4</span>
+	oGrid.lEditable = <span class="k">true</span>
+
+	<span class="c"># Add columns (total content width should be grid width - 2 for borders - rowNumWidth - 1 for separator)</span>
+	<span class="c"># Available: 68 - 2 - 4 - 1 = 61, with 4 separators between 5 columns = 57 for data</span>
+	oGrid.<span class="f">addColumn</span>(<span class="s">"ID"</span>, <span class="n">5</span>)
+	oGrid.<span class="f">addColumn</span>(<span class="s">"Name"</span>, <span class="n">15</span>)
+	oGrid.<span class="f">addColumn</span>(<span class="s">"Email"</span>, <span class="n">22</span>)
+	oGrid.<span class="f">addColumn</span>(<span class="s">"Age"</span>, <span class="n">4</span>)
+	oGrid.<span class="f">addColumn</span>(<span class="s">"City"</span>, <span class="n">10</span>)
+
+	<span class="c"># Add sample data</span>
+	oGrid.<span class="f">addRow</span>([<span class="s">"001"</span>, <span class="s">"User 1"</span>, <span class="s">"user1@example.com"</span>, <span class="s">"28"</span>, <span class="s">"City A"</span>])
+	oGrid.<span class="f">addRow</span>([<span class="s">"002"</span>, <span class="s">"User 2"</span>, <span class="s">"user2@example.com"</span>, <span class="s">"34"</span>, <span class="s">"City B"</span>])
+	oGrid.<span class="f">addRow</span>([<span class="s">"003"</span>, <span class="s">"User 3"</span>, <span class="s">"user3@example.com"</span>, <span class="s">"45"</span>, <span class="s">"City C"</span>])
+	oGrid.<span class="f">addRow</span>([<span class="s">"004"</span>, <span class="s">"User 4"</span>, <span class="s">"user4@example.com"</span>, <span class="s">"29"</span>, <span class="s">"City D"</span>])
+	oGrid.<span class="f">addRow</span>([<span class="s">"005"</span>, <span class="s">"User 5"</span>, <span class="s">"user5@example.com"</span>, <span class="s">"52"</span>, <span class="s">"City E"</span>])
+	oGrid.<span class="f">addRow</span>([<span class="s">"006"</span>, <span class="s">"User 6"</span>, <span class="s">"user6@example.com"</span>, <span class="s">"31"</span>, <span class="s">"City F"</span>])
+	oGrid.<span class="f">addRow</span>([<span class="s">"007"</span>, <span class="s">"User 7"</span>, <span class="s">"user7@example.com"</span>, <span class="s">"27"</span>, <span class="s">"City G"</span>])
+	oGrid.<span class="f">addRow</span>([<span class="s">"008"</span>, <span class="s">"User 8"</span>, <span class="s">"user8@example.com"</span>, <span class="s">"38"</span>, <span class="s">"City H"</span>])
+	oGrid.<span class="f">addRow</span>([<span class="s">"009"</span>, <span class="s">"User 9"</span>, <span class="s">"user9@example.com"</span>, <span class="s">"42"</span>, <span class="s">"City I"</span>])
+	oGrid.<span class="f">addRow</span>([<span class="s">"010"</span>, <span class="s">"User 10"</span>, <span class="s">"user10@example.com"</span>, <span class="s">"36"</span>, <span class="s">"City J"</span>])
+
+	<span class="c"># Create info label</span>
+	oLblInfo = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">4</span>, <span class="n">21</span>, <span class="n">72</span>, <span class="n">1</span>)
+	oLblInfo.<span class="f">setText</span>(<span class="s">"Arrows: Navigate | ENTER: Edit | ESC: Exit"</span>)
+	oLblInfo.nFgColor = LIGHTGREEN
+
+	<span class="c"># Add controls to window</span>
+	oWin.<span class="f">addChild</span>(oGrid)
+	oWin.<span class="f">addChild</span>(oLblInfo)
+
+	<span class="c"># Draw window (draws all children automatically)</span>
+	oWin.<span class="f">draw</span>()
+
+	<span class="c"># Status bar (outside window)</span>
+	oStatusBar = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">2</span>, <span class="n">25</span>, <span class="n">76</span>, <span class="n">1</span>)
+	oStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Grid Demo - Click cells or use arrows to navigate, press ENTER to edit"</span>, <span class="n">76</span>))
+	oStatusBar.nFgColor = BLACK
+	oStatusBar.nBgColor = GREY
+	oStatusBar.<span class="f">draw</span>()
+
+	oAppEventManager.<span class="f">registerWidget</span>(oGrid)
+	oAppEventManager.<span class="f">setFocus</span>(oGrid)
+
+	<span class="c"># Run event loop</span>
+	oAppEventManager.<span class="f">run</span>()</code></pre></div></details>
+<h3 id="p-samples-test03menubarring">test03_menubar.ring<a class="anchor" href="#p-samples-test03menubarring">#</a></h3>
+<details open class="src"><summary>samples/UsingTUILib/test03_menubar.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingTUILib/test03_menubar.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	TUILib Sample - Menu bar with shortcuts, check box items, separators and nested submenus
+*/</span>
+
+<span class="k">load</span> <span class="s">"tuilib.ring"</span>
+
+<span class="c"># Global variables (used by the event handlers)</span>
+oAppKernel = <span class="k">NULL</span>
+oAppEventManager = <span class="k">NULL</span>
+oAppStatusBar = <span class="k">NULL</span>
+
+oAppKernel = <span class="k">new</span> <span class="t">TUIKernel</span>()
+oAppKernel.<span class="f">clear</span>()
+oAppKernel.<span class="f">enableMouse</span>()
+oAppEventManager = <span class="k">new</span> <span class="t">TUIEventManager</span>(oAppKernel)
+
+runMenuDemo()
+
+oAppKernel.<span class="f">restoreTerminal</span>()
+
+<span class="k">func</span> <span class="f">runMenuDemo</span>
+	<span class="c"># Set the default background color for this demo (blue)</span>
+	oAppKernel.<span class="f">setDefaultColors</span>(WHITE, BLUE)
+	oAppKernel.<span class="f">clearScreenWidgets</span>()     <span class="c"># Clear any widgets from previous demo</span>
+
+	<span class="c"># Create status bar first (will be updated by menu actions)</span>
+	<span class="c"># Using $statusBar as a global variable so menu handlers can access it</span>
+	oAppStatusBar = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">1</span>, <span class="n">25</span>, <span class="n">78</span>, <span class="n">1</span>)
+	oAppStatusBar.nFgColor = BLACK
+	oAppStatusBar.nBgColor = GREY
+	oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Menu Demo - Click menus or press F2 to activate | ESC to exit"</span>, <span class="n">78</span>))
+
+	<span class="c"># Create content labels for the demo screen text</span>
+	<span class="c"># These will be registered with kernel for automatic redrawing when menus close</span>
+	oLblTitle = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">30</span>, <span class="n">10</span>, <span class="n">20</span>, <span class="n">1</span>)
+	oLblTitle.<span class="f">setText</span>(<span class="s">"MENU BAR DEMO"</span>)
+	oLblTitle.nFgColor = WHITE
+	oLblTitle.nBgColor = BLUE
+
+	oLblHelp1 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">20</span>, <span class="n">12</span>, <span class="n">40</span>, <span class="n">1</span>)
+	oLblHelp1.<span class="f">setText</span>(<span class="s">"Click on menu items or press F2"</span>)
+	oLblHelp1.nFgColor = WHITE
+	oLblHelp1.nBgColor = BLUE
+
+	oLblHelp2 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">20</span>, <span class="n">13</span>, <span class="n">40</span>, <span class="n">1</span>)
+	oLblHelp2.<span class="f">setText</span>(<span class="s">"Use arrow keys to navigate menus"</span>)
+	oLblHelp2.nFgColor = WHITE
+	oLblHelp2.nBgColor = BLUE
+
+	oLblHelp3 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">20</span>, <span class="n">14</span>, <span class="n">45</span>, <span class="n">1</span>)
+	oLblHelp3.<span class="f">setText</span>(<span class="s">"Press Enter to select, Escape to close"</span>)
+	oLblHelp3.nFgColor = WHITE
+	oLblHelp3.nBgColor = BLUE
+
+	oLblFeatures = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">20</span>, <span class="n">16</span>, <span class="n">30</span>, <span class="n">1</span>)
+	oLblFeatures.<span class="f">setText</span>(<span class="s">"Features demonstrated:"</span>)
+	oLblFeatures.nFgColor = WHITE
+	oLblFeatures.nBgColor = BLUE
+
+	oLblF1 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">22</span>, <span class="n">17</span>, <span class="n">40</span>, <span class="n">1</span>)
+	oLblF1.<span class="f">setText</span>(<span class="s">"- Normal menu items with shortcuts"</span>)
+	oLblF1.nFgColor = WHITE
+	oLblF1.nBgColor = BLUE
+
+	oLblF2 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">22</span>, <span class="n">18</span>, <span class="n">35</span>, <span class="n">1</span>)
+	oLblF2.<span class="f">setText</span>(<span class="s">"- Checkbox items (View menu)"</span>)
+	oLblF2.nFgColor = WHITE
+	oLblF2.nBgColor = BLUE
+
+	oLblF3 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">22</span>, <span class="n">19</span>, <span class="n">45</span>, <span class="n">1</span>)
+	oLblF3.<span class="f">setText</span>(<span class="s">"- Nested submenus (Format &gt; Font &gt; Size)"</span>)
+	oLblF3.nFgColor = WHITE
+	oLblF3.nBgColor = BLUE
+
+	oLblF4 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">22</span>, <span class="n">20</span>, <span class="n">40</span>, <span class="n">1</span>)
+	oLblF4.<span class="f">setText</span>(<span class="s">"- Separators between item groups"</span>)
+	oLblF4.nFgColor = WHITE
+	oLblF4.nBgColor = BLUE
+
+	<span class="c"># Register all labels with the kernel for automatic redrawing</span>
+	oAppKernel.<span class="f">registerScreenWidget</span>(oLblTitle)
+	oAppKernel.<span class="f">registerScreenWidget</span>(oLblHelp1)
+	oAppKernel.<span class="f">registerScreenWidget</span>(oLblHelp2)
+	oAppKernel.<span class="f">registerScreenWidget</span>(oLblHelp3)
+	oAppKernel.<span class="f">registerScreenWidget</span>(oLblFeatures)
+	oAppKernel.<span class="f">registerScreenWidget</span>(oLblF1)
+	oAppKernel.<span class="f">registerScreenWidget</span>(oLblF2)
+	oAppKernel.<span class="f">registerScreenWidget</span>(oLblF3)
+	oAppKernel.<span class="f">registerScreenWidget</span>(oLblF4)
+	oAppKernel.<span class="f">registerScreenWidget</span>(oAppStatusBar)
+
+	<span class="c"># Create menu bar</span>
+	oMenuBar = <span class="k">new</span> <span class="t">TUIMenuBar</span>(oAppKernel, <span class="n">1</span>, <span class="n">1</span>, <span class="n">80</span>)
+
+	<span class="c"># ===== FILE MENU =====</span>
+	oFileMenu = oMenuBar.<span class="f">createMenu</span>(<span class="s">"File"</span>)
+
+	oFileMenu.<span class="f">addNormalItem</span>(<span class="s">"New"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"File &gt; New clicked"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+N"</span>)
+
+	oFileMenu.<span class="f">addNormalItem</span>(<span class="s">"Open..."</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"File &gt; Open clicked"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+O"</span>)
+
+	oFileMenu.<span class="f">addNormalItem</span>(<span class="s">"Save"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"File &gt; Save clicked"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+S"</span>)
+
+	oFileMenu.<span class="f">addNormalItem</span>(<span class="s">"Save As..."</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"File &gt; Save As clicked"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+Shift+S"</span>)
+
+	oFileMenu.<span class="f">addSeparator</span>()
+
+	<span class="c"># Recent Files submenu</span>
+	oRecentMenu = <span class="k">new</span> <span class="t">TUIMenu</span>(oAppKernel)
+	oRecentMenu.<span class="f">addNormalItem</span>(<span class="s">"document1.txt"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Opening document1.txt..."</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+	oRecentMenu.<span class="f">addNormalItem</span>(<span class="s">"document2.txt"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Opening document2.txt..."</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+	oRecentMenu.<span class="f">addNormalItem</span>(<span class="s">"project.ring"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Opening project.ring..."</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+	oRecentMenu.<span class="f">addSeparator</span>()
+	oRecentMenu.<span class="f">addNormalItem</span>(<span class="s">"Clear Recent"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Recent files cleared"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+
+	oFileMenu.<span class="f">addSubmenu</span>(<span class="s">"Recent Files"</span>, oRecentMenu)
+
+	oFileMenu.<span class="f">addSeparator</span>()
+
+	oFileMenu.<span class="f">addNormalItem</span>(<span class="s">"Exit"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppEventManager.<span class="f">stop</span>()
+	})
+
+	<span class="c"># ===== EDIT MENU =====</span>
+	oEditMenu = oMenuBar.<span class="f">createMenu</span>(<span class="s">"Edit"</span>)
+
+	oEditMenu.<span class="f">addNormalItem</span>(<span class="s">"Undo"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Edit &gt; Undo clicked"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+Z"</span>)
+
+	oEditMenu.<span class="f">addNormalItem</span>(<span class="s">"Redo"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Edit &gt; Redo clicked"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+Y"</span>)
+
+	oEditMenu.<span class="f">addSeparator</span>()
+
+	oEditMenu.<span class="f">addNormalItem</span>(<span class="s">"Cut"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Edit &gt; Cut clicked"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+X"</span>)
+
+	oEditMenu.<span class="f">addNormalItem</span>(<span class="s">"Copy"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Edit &gt; Copy clicked"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+C"</span>)
+
+	oEditMenu.<span class="f">addNormalItem</span>(<span class="s">"Paste"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Edit &gt; Paste clicked"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+V"</span>)
+
+	oEditMenu.<span class="f">addSeparator</span>()
+
+	oEditMenu.<span class="f">addNormalItem</span>(<span class="s">"Select All"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Edit &gt; Select All clicked"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+A"</span>)
+
+	<span class="c"># ===== VIEW MENU =====</span>
+	oViewMenu = oMenuBar.<span class="f">createMenu</span>(<span class="s">"View"</span>)
+
+	oViewMenu.<span class="f">addCheckboxItem</span>(<span class="s">"Show Toolbar"</span>, <span class="k">true</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		<span class="k">if</span> oItem.lChecked
+			oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Toolbar is now visible"</span>, <span class="n">78</span>))
+		<span class="k">else</span>
+			oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Toolbar is now hidden"</span>, <span class="n">78</span>))
+		<span class="k">ok</span>
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+
+	oViewMenu.<span class="f">addCheckboxItem</span>(<span class="s">"Show Status Bar"</span>, <span class="k">true</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		<span class="k">if</span> oItem.lChecked
+			oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Status bar is now visible"</span>, <span class="n">78</span>))
+		<span class="k">else</span>
+			oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Status bar is now hidden"</span>, <span class="n">78</span>))
+		<span class="k">ok</span>
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+
+	oViewMenu.<span class="f">addCheckboxItem</span>(<span class="s">"Show Line Numbers"</span>, <span class="k">false</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		<span class="k">if</span> oItem.lChecked
+			oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Line numbers enabled"</span>, <span class="n">78</span>))
+		<span class="k">else</span>
+			oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Line numbers disabled"</span>, <span class="n">78</span>))
+		<span class="k">ok</span>
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+
+	oViewMenu.<span class="f">addSeparator</span>()
+
+	<span class="c"># Zoom submenu</span>
+	oZoomMenu = <span class="k">new</span> <span class="t">TUIMenu</span>(oAppKernel)
+	oZoomMenu.<span class="f">addNormalItem</span>(<span class="s">"Zoom In"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Zooming in..."</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl++"</span>)
+	oZoomMenu.<span class="f">addNormalItem</span>(<span class="s">"Zoom Out"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Zooming out..."</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+-"</span>)
+	oZoomMenu.<span class="f">addNormalItem</span>(<span class="s">"Reset Zoom"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Zoom reset to 100%"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+0"</span>)
+
+	oViewMenu.<span class="f">addSubmenu</span>(<span class="s">"Zoom"</span>, oZoomMenu)
+
+	oViewMenu.<span class="f">addSeparator</span>()
+
+	oViewMenu.<span class="f">addNormalItem</span>(<span class="s">"Full Screen"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Toggling full screen mode..."</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"F11"</span>)
+
+	<span class="c"># ===== FORMAT MENU =====</span>
+	oFormatMenu = oMenuBar.<span class="f">createMenu</span>(<span class="s">"Format"</span>)
+
+	<span class="c"># Font submenu with nested submenu</span>
+	oFontMenu = <span class="k">new</span> <span class="t">TUIMenu</span>(oAppKernel)
+	oFontMenu.<span class="f">addNormalItem</span>(<span class="s">"Arial"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Font changed to Arial"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+	oFontMenu.<span class="f">addNormalItem</span>(<span class="s">"Times New Roman"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Font changed to Times New Roman"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+	oFontMenu.<span class="f">addNormalItem</span>(<span class="s">"Courier New"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Font changed to Courier New"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+	oFontMenu.<span class="f">addSeparator</span>()
+
+	<span class="c"># Font size nested submenu</span>
+	oFontSizeMenu = <span class="k">new</span> <span class="t">TUIMenu</span>(oAppKernel)
+	oFontSizeMenu.<span class="f">addNormalItem</span>(<span class="s">"10 pt"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Font size: 10 pt"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+	oFontSizeMenu.<span class="f">addNormalItem</span>(<span class="s">"12 pt"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Font size: 12 pt"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+	oFontSizeMenu.<span class="f">addNormalItem</span>(<span class="s">"14 pt"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Font size: 14 pt"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+	oFontSizeMenu.<span class="f">addNormalItem</span>(<span class="s">"16 pt"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Font size: 16 pt"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+	oFontSizeMenu.<span class="f">addNormalItem</span>(<span class="s">"18 pt"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Font size: 18 pt"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+
+	oFontMenu.<span class="f">addSubmenu</span>(<span class="s">"Size"</span>, oFontSizeMenu)
+
+	oFormatMenu.<span class="f">addSubmenu</span>(<span class="s">"Font"</span>, oFontMenu)
+
+	oFormatMenu.<span class="f">addSeparator</span>()
+
+	oFormatMenu.<span class="f">addCheckboxItem</span>(<span class="s">"Bold"</span>, <span class="k">false</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		<span class="k">if</span> oItem.lChecked
+			oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Bold enabled"</span>, <span class="n">78</span>))
+		<span class="k">else</span>
+			oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Bold disabled"</span>, <span class="n">78</span>))
+		<span class="k">ok</span>
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+B"</span>)
+
+	oFormatMenu.<span class="f">addCheckboxItem</span>(<span class="s">"Italic"</span>, <span class="k">false</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		<span class="k">if</span> oItem.lChecked
+			oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Italic enabled"</span>, <span class="n">78</span>))
+		<span class="k">else</span>
+			oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Italic disabled"</span>, <span class="n">78</span>))
+		<span class="k">ok</span>
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+I"</span>)
+
+	oFormatMenu.<span class="f">addCheckboxItem</span>(<span class="s">"Underline"</span>, <span class="k">false</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		<span class="k">if</span> oItem.lChecked
+			oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Underline enabled"</span>, <span class="n">78</span>))
+		<span class="k">else</span>
+			oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Underline disabled"</span>, <span class="n">78</span>))
+		<span class="k">ok</span>
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+U"</span>)
+
+	<span class="c"># ===== HELP MENU =====</span>
+	oHelpMenu = oMenuBar.<span class="f">createMenu</span>(<span class="s">"Help"</span>)
+
+	oHelpMenu.<span class="f">addNormalItem</span>(<span class="s">"View Help"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Opening help..."</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"F1"</span>)
+
+	oHelpMenu.<span class="f">addNormalItem</span>(<span class="s">"Keyboard Shortcuts"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Showing keyboard shortcuts..."</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+
+	oHelpMenu.<span class="f">addSeparator</span>()
+
+	oHelpMenu.<span class="f">addNormalItem</span>(<span class="s">"Check for Updates"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Checking for updates..."</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+
+	oHelpMenu.<span class="f">addSeparator</span>()
+
+	oHelpMenu.<span class="f">addNormalItem</span>(<span class="s">"About"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"TUILib - Menu Demo"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+
+	<span class="c"># Draw initial screen</span>
+	drawMenuDemoScreen(oMenuBar)
+
+	<span class="c"># Configure EventManager for menu-based UI</span>
+	oAppEventManager.<span class="f">clearWidgets</span>()
+	oAppEventManager.<span class="f">setMenuBar</span>(oMenuBar)
+	oAppEventManager.<span class="f">setStatusBar</span>(oAppStatusBar)
+
+	<span class="c"># Run event loop - EventManager handles everything!</span>
+	oAppEventManager.<span class="f">run</span>()
+
+<span class="k">func</span> <span class="f">drawMenuDemoScreen</span> oMenuBar
+	<span class="c"># Clear the main area (below the menu bar, above the status bar)</span>
+	oAppKernel.<span class="f">setTermColor</span>(WHITE, BLUE)
+	cClearLine = copy(<span class="s">" "</span>, <span class="n">80</span>)
+	<span class="k">for</span> nRow = <span class="n">2</span> <span class="k">to</span> <span class="n">24</span>
+		oAppKernel.<span class="f">printAt</span>(<span class="n">1</span>, nRow, cClearLine)
+	<span class="k">next</span>
+
+	oMenuBar.<span class="f">draw</span>()
+
+	<span class="c"># Draw the registered screen widgets (labels)</span>
+	<span class="k">for</span> oWidget <span class="k">in</span> oAppKernel.aScreenWidgets
+		<span class="k">if</span> oWidget.lVisible
+			oWidget.<span class="f">draw</span>()
+		<span class="k">ok</span>
+	<span class="k">next</span>
+
+	oAppKernel.<span class="f">resetTermColor</span>()</code></pre></div></details>
+<h3 id="p-samples-test04windowmanagerring">test04_window_manager.ring<a class="anchor" href="#p-samples-test04windowmanagerring">#</a></h3>
+<details open class="src"><summary>samples/UsingTUILib/test04_window_manager.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingTUILib/test04_window_manager.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	TUILib Sample - Window manager: movable, resizable windows on a desktop
+*/</span>
+
+<span class="k">load</span> <span class="s">"tuilib.ring"</span>
+
+<span class="c"># Global variables</span>
+oAppKernel = <span class="k">NULL</span>
+oAppEventManager = <span class="k">NULL</span>
+
+oAppKernel = <span class="k">new</span> <span class="t">TUIKernel</span>()
+oAppKernel.<span class="f">clear</span>()
+oAppKernel.<span class="f">enableMouse</span>()
+oAppEventManager = <span class="k">new</span> <span class="t">TUIEventManager</span>(oAppKernel)
+
+runWindowDemo()
+
+oAppKernel.<span class="f">restoreTerminal</span>()
+
+<span class="k">func</span> <span class="f">runWindowDemo</span>
+	<span class="c"># Create window manager</span>
+	oWm = <span class="k">new</span> <span class="t">TUIWindowManager</span>(oAppKernel)
+
+	<span class="c"># Set desktop colors and pattern</span>
+	oWm.<span class="f">setDesktopColors</span>(<span class="n">8</span>, <span class="n">1</span>)  <span class="c"># Gray on blue</span>
+	oWm.<span class="f">setDesktopPattern</span>(<span class="s">" "</span>)  <span class="c"># Light shade pattern</span>
+
+	<span class="c"># Add a desktop widget (title bar at top)</span>
+	oDesktopTitle = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">1</span>, <span class="n">1</span>, <span class="n">80</span>, <span class="n">1</span>)
+	oDesktopTitle.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"  TUI Desktop - Press ESC to exit | F12 to cycle windows"</span>, <span class="n">80</span>))
+	oDesktopTitle.nFgColor = WHITE
+	oDesktopTitle.nBgColor = BLACK
+	oWm.<span class="f">addDesktopWidget</span>(oDesktopTitle)
+
+	<span class="c"># Add a taskbar at bottom</span>
+	oTaskbar = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">1</span>, <span class="n">25</span>, <span class="n">80</span>, <span class="n">1</span>)
+	oTaskbar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"  [Start]  Information | User Form | Select Country | Status"</span>, <span class="n">80</span>))
+	oTaskbar.nFgColor = BLACK
+	oTaskbar.nBgColor = GREY
+	oWm.<span class="f">addDesktopWidget</span>(oTaskbar)
+
+	<span class="c"># ===== Window 1: Information Window =====</span>
+	oWin1 = <span class="k">new</span> <span class="t">TUIManagedWindow</span>(oAppKernel, <span class="n">3</span>, <span class="n">3</span>, <span class="n">38</span>, <span class="n">14</span>, <span class="s">"Information"</span>)
+	oWin1.nContentBgColor = BLACK
+
+	oLbl1 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">34</span>, <span class="n">1</span>)
+	oLbl1.nBgColor = BLACK
+	oLbl1.<span class="f">setText</span>(<span class="s">"Window Manager Demo"</span>)
+	oLbl1.nFgColor = YELLOW
+	oWin1.<span class="f">addChild</span>(oLbl1, <span class="n">1</span>, <span class="n">0</span>)
+
+	oLbl2 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">34</span>, <span class="n">1</span>)
+	oLbl2.nBgColor = BLACK
+	oLbl2.<span class="f">setText</span>(<span class="s">"Features:"</span>)
+	oLbl2.nFgColor = LIGHTCYAN
+	oWin1.<span class="f">addChild</span>(oLbl2, <span class="n">1</span>, <span class="n">2</span>)
+
+	oLbl3 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">34</span>, <span class="n">1</span>)
+	oLbl3.nBgColor = BLACK
+	oLbl3.<span class="f">setText</span>(<span class="s">"- Drag title bar to move"</span>)
+	oLbl3.nFgColor = WHITE
+	oWin1.<span class="f">addChild</span>(oLbl3, <span class="n">1</span>, <span class="n">3</span>)
+
+	oLbl4 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">34</span>, <span class="n">1</span>)
+	oLbl4.nBgColor = BLACK
+	oLbl4.<span class="f">setText</span>(<span class="s">"- Drag =# corner to resize"</span>)
+	oLbl4.nFgColor = WHITE
+	oWin1.<span class="f">addChild</span>(oLbl4, <span class="n">1</span>, <span class="n">4</span>)
+
+	oLbl5 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">34</span>, <span class="n">1</span>)
+	oLbl5.nBgColor = BLACK
+	oLbl5.<span class="f">setText</span>(<span class="s">"- Click [_] to minimize"</span>)
+	oLbl5.nFgColor = WHITE
+	oWin1.<span class="f">addChild</span>(oLbl5, <span class="n">1</span>, <span class="n">5</span>)
+
+	oLbl6 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">34</span>, <span class="n">1</span>)
+	oLbl6.nBgColor = BLACK
+	oLbl6.<span class="f">setText</span>(<span class="s">"- Click [O] to maximize"</span>)
+	oLbl6.nFgColor = WHITE
+	oWin1.<span class="f">addChild</span>(oLbl6, <span class="n">1</span>, <span class="n">6</span>)
+
+	oLbl7 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">34</span>, <span class="n">1</span>)
+	oLbl7.nBgColor = BLACK
+	oLbl7.<span class="f">setText</span>(<span class="s">"- Click [X] to close"</span>)
+	oLbl7.nFgColor = WHITE
+	oWin1.<span class="f">addChild</span>(oLbl7, <span class="n">1</span>, <span class="n">7</span>)
+
+	oLbl8 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">34</span>, <span class="n">1</span>)
+	oLbl8.nBgColor = BLACK
+	oLbl8.<span class="f">setText</span>(<span class="s">"- Press F12 to cycle windows"</span>)
+	oLbl8.nFgColor = LIGHTGREEN
+	oWin1.<span class="f">addChild</span>(oLbl8, <span class="n">1</span>, <span class="n">9</span>)
+
+	<span class="c"># ===== Window 2: Form Window with Controls =====</span>
+	oWin2 = <span class="k">new</span> <span class="t">TUIManagedWindow</span>(oAppKernel, <span class="n">20</span>, <span class="n">7</span>, <span class="n">42</span>, <span class="n">15</span>, <span class="s">"User Form"</span>)
+	oWin2.nContentBgColor = BLACK
+	oWin2.nActiveTitleBgColor = GREEN  <span class="c"># Green title bar</span>
+
+	<span class="c"># Name field</span>
+	oLblName = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">10</span>, <span class="n">1</span>)
+	oLblName.nBgColor = BLACK
+	oLblName.<span class="f">setText</span>(<span class="s">"Name:"</span>)
+	oLblName.nFgColor = GREY
+	oWin2.<span class="f">addChild</span>(oLblName, <span class="n">1</span>, <span class="n">0</span>)
+
+	oTxtName = <span class="k">new</span> <span class="t">TUITextBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">28</span>, <span class="n">1</span>)
+	oTxtName.<span class="f">setText</span>(<span class="s">"Sample User"</span>)
+	oWin2.<span class="f">addChild</span>(oTxtName, <span class="n">10</span>, <span class="n">0</span>)
+
+	<span class="c"># Email field</span>
+	oLblEmail = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">10</span>, <span class="n">1</span>)
+	oLblEmail.nBgColor = BLACK
+	oLblEmail.<span class="f">setText</span>(<span class="s">"Email:"</span>)
+	oLblEmail.nFgColor = GREY
+	oWin2.<span class="f">addChild</span>(oLblEmail, <span class="n">1</span>, <span class="n">2</span>)
+
+	oTxtEmail = <span class="k">new</span> <span class="t">TUITextBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">28</span>, <span class="n">1</span>)
+	oTxtEmail.<span class="f">setText</span>(<span class="s">"user@example.com"</span>)
+	oWin2.<span class="f">addChild</span>(oTxtEmail, <span class="n">10</span>, <span class="n">2</span>)
+
+	<span class="c"># Checkboxes</span>
+	oChk1 = <span class="k">new</span> <span class="t">TUICheckBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">25</span>, <span class="n">1</span>)
+	oChk1.cText = <span class="s">"Subscribe to news"</span>
+	oChk1.lChecked = <span class="k">true</span>
+	oWin2.<span class="f">addChild</span>(oChk1, <span class="n">1</span>, <span class="n">4</span>)
+
+	oChk2 = <span class="k">new</span> <span class="t">TUICheckBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">20</span>, <span class="n">1</span>)
+	oChk2.cText = <span class="s">"Remember me"</span>
+	oWin2.<span class="f">addChild</span>(oChk2, <span class="n">1</span>, <span class="n">5</span>)
+
+	<span class="c"># Buttons</span>
+	oBtnOK = <span class="k">new</span> <span class="t">TUIButton</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">12</span>, <span class="n">3</span>)
+	oBtnOK.cText = <span class="s">"[ OK ]"</span>
+	oBtnOK.nFgColor = WHITE
+	oBtnOK.nBgColor = GREEN
+	oWin2.<span class="f">addChild</span>(oBtnOK, <span class="n">5</span>, <span class="n">8</span>)
+
+	oBtnCancel = <span class="k">new</span> <span class="t">TUIButton</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">12</span>, <span class="n">3</span>)
+	oBtnCancel.cText = <span class="s">"[Cancel]"</span>
+	oBtnCancel.nFgColor = WHITE
+	oBtnCancel.nBgColor = RED
+	oWin2.<span class="f">addChild</span>(oBtnCancel, <span class="n">20</span>, <span class="n">8</span>)
+
+	<span class="c"># ===== Window 3: List Window =====</span>
+	oWin3 = <span class="k">new</span> <span class="t">TUIManagedWindow</span>(oAppKernel, <span class="n">45</span>, <span class="n">4</span>, <span class="n">32</span>, <span class="n">14</span>, <span class="s">"Select Country"</span>)
+	oWin3.nContentBgColor = BLACK
+	oWin3.nActiveTitleBgColor = MAGENTA  <span class="c"># Purple title bar</span>
+
+	oLblSelect = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">28</span>, <span class="n">1</span>)
+	oLblSelect.nBgColor = BLACK
+	oLblSelect.<span class="f">setText</span>(<span class="s">"Choose your country:"</span>)
+	oLblSelect.nFgColor = LIGHTCYAN
+	oWin3.<span class="f">addChild</span>(oLblSelect, <span class="n">1</span>, <span class="n">0</span>)
+
+	oLstCountry = <span class="k">new</span> <span class="t">TUIListBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">28</span>, <span class="n">8</span>)
+	oLstCountry.<span class="f">addItem</span>(<span class="s">"Country A"</span>)
+	oLstCountry.<span class="f">addItem</span>(<span class="s">"Country B"</span>)
+	oLstCountry.<span class="f">addItem</span>(<span class="s">"Country C"</span>)
+	oLstCountry.<span class="f">addItem</span>(<span class="s">"Country D"</span>)
+	oLstCountry.<span class="f">addItem</span>(<span class="s">"Country E"</span>)
+	oLstCountry.<span class="f">addItem</span>(<span class="s">"Country F"</span>)
+	oLstCountry.<span class="f">addItem</span>(<span class="s">"Country G"</span>)
+	oLstCountry.<span class="f">addItem</span>(<span class="s">"Country H"</span>)
+	oLstCountry.<span class="f">addItem</span>(<span class="s">"Country I"</span>)
+	oLstCountry.<span class="f">addItem</span>(<span class="s">"Country J"</span>)
+	oWin3.<span class="f">addChild</span>(oLstCountry, <span class="n">1</span>, <span class="n">2</span>)
+
+	<span class="c"># ===== Window 4: Progress/Info Window =====</span>
+	oWin4 = <span class="k">new</span> <span class="t">TUIManagedWindow</span>(oAppKernel, <span class="n">8</span>, <span class="n">13</span>, <span class="n">40</span>, <span class="n">9</span>, <span class="s">"Status"</span>)
+	oWin4.nContentBgColor = BLACK
+	oWin4.nActiveTitleBgColor = CYAN  <span class="c"># Cyan title bar</span>
+
+	oLblStatus = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">36</span>, <span class="n">1</span>)
+	oLblStatus.nBgColor = BLACK
+	oLblStatus.<span class="f">setText</span>(<span class="s">"System Status:"</span>)
+	oLblStatus.nFgColor = YELLOW
+	oWin4.<span class="f">addChild</span>(oLblStatus, <span class="n">1</span>, <span class="n">0</span>)
+
+	oLblCPU = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">36</span>, <span class="n">1</span>)
+	oLblCPU.nBgColor = BLACK
+	oLblCPU.<span class="f">setText</span>(<span class="s">"CPU: 45%"</span>)
+	oLblCPU.nFgColor = LIGHTGREEN
+	oWin4.<span class="f">addChild</span>(oLblCPU, <span class="n">1</span>, <span class="n">2</span>)
+
+	oLblMem = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">36</span>, <span class="n">1</span>)
+	oLblMem.nBgColor = BLACK
+	oLblMem.<span class="f">setText</span>(<span class="s">"Memory: 2.4 GB / 8 GB"</span>)
+	oLblMem.nFgColor = LIGHTGREEN
+	oWin4.<span class="f">addChild</span>(oLblMem, <span class="n">1</span>, <span class="n">3</span>)
+
+	oLblDisk = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">36</span>, <span class="n">1</span>)
+	oLblDisk.nBgColor = BLACK
+	oLblDisk.<span class="f">setText</span>(<span class="s">"Disk: 120 GB / 500 GB"</span>)
+	oLblDisk.nFgColor = LIGHTGREEN
+	oWin4.<span class="f">addChild</span>(oLblDisk, <span class="n">1</span>, <span class="n">4</span>)
+
+	oLblNet = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">36</span>, <span class="n">1</span>)
+	oLblNet.nBgColor = BLACK
+	oLblNet.<span class="f">setText</span>(<span class="s">"Network: Connected"</span>)
+	oLblNet.nFgColor = LIGHTCYAN
+	oWin4.<span class="f">addChild</span>(oLblNet, <span class="n">1</span>, <span class="n">5</span>)
+
+	<span class="c"># Add windows to manager</span>
+	oWm.<span class="f">addWindow</span>(oWin1)
+	oWm.<span class="f">addWindow</span>(oWin2)
+	oWm.<span class="f">addWindow</span>(oWin3)
+	oWm.<span class="f">addWindow</span>(oWin4)
+
+	<span class="c"># Run the window manager</span>
+	oWm.<span class="f">run</span>()</code></pre></div></details>
+<h3 id="p-samples-test05treeviewring">test05_treeview.ring<a class="anchor" href="#p-samples-test05treeviewring">#</a></h3>
+<details open class="src"><summary>samples/UsingTUILib/test05_treeview.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingTUILib/test05_treeview.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	TUILib Sample - Two tree views with custom keyboard and mouse handlers
+*/</span>
+
+<span class="k">load</span> <span class="s">"tuilib.ring"</span>
+
+<span class="c"># Global variables (used by the event handlers)</span>
+oAppKernel = <span class="k">NULL</span>
+oAppEventManager = <span class="k">NULL</span>
+nAppActiveTree = <span class="n">1</span>
+oAppStatusBar = <span class="k">NULL</span>
+oAppTree1 = <span class="k">NULL</span>
+oAppTree2 = <span class="k">NULL</span>
+
+oAppKernel = <span class="k">new</span> <span class="t">TUIKernel</span>()
+oAppKernel.<span class="f">clear</span>()
+oAppKernel.<span class="f">enableMouse</span>()
+oAppEventManager = <span class="k">new</span> <span class="t">TUIEventManager</span>(oAppKernel)
+
+runTreeDemo()
+
+oAppKernel.<span class="f">restoreTerminal</span>()
+
+<span class="k">func</span> <span class="f">runTreeDemo</span>
+	<span class="c"># Create main window</span>
+	oWin = <span class="k">new</span> <span class="t">TUIWindow</span>(oAppKernel, <span class="n">2</span>, <span class="n">2</span>, <span class="n">76</span>, <span class="n">23</span>, <span class="s">"Tree View Demo - ESC: Exit"</span>)
+
+	<span class="c"># Create info labels</span>
+	oLblTitle = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">4</span>, <span class="n">4</span>, <span class="n">70</span>, <span class="n">1</span>)
+	oLblTitle.<span class="f">setText</span>(<span class="s">"File System Explorer (Tree View)"</span>)
+	oLblTitle.nFgColor = YELLOW
+
+	oLblHelp = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">4</span>, <span class="n">21</span>, <span class="n">70</span>, <span class="n">1</span>)
+	oLblHelp.<span class="f">setText</span>(<span class="s">"Arrow Keys: Navigate | +/-/Enter/Space: Expand/Collapse | ESC: Exit"</span>)
+	oLblHelp.nFgColor = LIGHTGREEN
+
+	<span class="c"># Create tree view</span>
+	oAppTree1 = <span class="k">new</span> <span class="t">TUITreeView</span>(oAppKernel, <span class="n">4</span>, <span class="n">6</span>, <span class="n">35</span>, <span class="n">14</span>)
+
+	<span class="c"># Build a file system tree</span>
+	oRootC = oAppTree1.<span class="f">addRootText</span>(<span class="s">"C:"</span>)
+
+	<span class="c"># Program Files</span>
+	oProgFiles = oRootC.<span class="f">addChildText</span>(<span class="s">"Program Files"</span>)
+	oOffice = oProgFiles.<span class="f">addChildText</span>(<span class="s">"Office Suite"</span>)
+	oOffice.<span class="f">addChildText</span>(<span class="s">"writer.exe"</span>)
+	oOffice.<span class="f">addChildText</span>(<span class="s">"sheets.exe"</span>)
+	oOffice.<span class="f">addChildText</span>(<span class="s">"slides.exe"</span>)
+	oRing = oProgFiles.<span class="f">addChildText</span>(<span class="s">"Ring"</span>)
+	oRing.<span class="f">addChildText</span>(<span class="s">"ring.exe"</span>)
+	oRing.<span class="f">addChildText</span>(<span class="s">"ring2exe.exe"</span>)
+	oRing.<span class="f">addChildText</span>(<span class="s">"ringpm.exe"</span>)
+	oLibs = oRing.<span class="f">addChildText</span>(<span class="s">"lib"</span>)
+	oLibs.<span class="f">addChildText</span>(<span class="s">"stdlib.ring"</span>)
+	oLibs.<span class="f">addChildText</span>(<span class="s">"guilib.ring"</span>)
+
+	<span class="c"># Users</span>
+	oUsers = oRootC.<span class="f">addChildText</span>(<span class="s">"Users"</span>)
+	oUser1 = oUsers.<span class="f">addChildText</span>(<span class="s">"User1"</span>)
+	oDocs = oUser1.<span class="f">addChildText</span>(<span class="s">"Documents"</span>)
+	oDocs.<span class="f">addChildText</span>(<span class="s">"report.docx"</span>)
+	oDocs.<span class="f">addChildText</span>(<span class="s">"budget.xlsx"</span>)
+	oPics = oUser1.<span class="f">addChildText</span>(<span class="s">"Pictures"</span>)
+	oPics.<span class="f">addChildText</span>(<span class="s">"photo1.jpg"</span>)
+	oPics.<span class="f">addChildText</span>(<span class="s">"photo2.png"</span>)
+	oDesktop = oUser1.<span class="f">addChildText</span>(<span class="s">"Desktop"</span>)
+	oDesktop.<span class="f">addChildText</span>(<span class="s">"shortcut.lnk"</span>)
+
+	<span class="c"># Windows</span>
+	oWinDir = oRootC.<span class="f">addChildText</span>(<span class="s">"Windows"</span>)
+	oSys32 = oWinDir.<span class="f">addChildText</span>(<span class="s">"System32"</span>)
+	oSys32.<span class="f">addChildText</span>(<span class="s">"cmd.exe"</span>)
+	oSys32.<span class="f">addChildText</span>(<span class="s">"notepad.exe"</span>)
+	oWinDir.<span class="f">addChildText</span>(<span class="s">"explorer.exe"</span>)
+
+	<span class="c"># Second root - D: drive</span>
+	oRootD = oAppTree1.<span class="f">addRootText</span>(<span class="s">"D:"</span>)
+	oProjects = oRootD.<span class="f">addChildText</span>(<span class="s">"Projects"</span>)
+	oProj1 = oProjects.<span class="f">addChildText</span>(<span class="s">"TUI Library"</span>)
+	oProj1.<span class="f">addChildText</span>(<span class="s">"tui.ring"</span>)
+	oProj1.<span class="f">addChildText</span>(<span class="s">"demo.ring"</span>)
+	oProj1.<span class="f">addChildText</span>(<span class="s">"README.md"</span>)
+	oProj2 = oProjects.<span class="f">addChildText</span>(<span class="s">"Web App"</span>)
+	oProj2.<span class="f">addChildText</span>(<span class="s">"index.html"</span>)
+	oProj2.<span class="f">addChildText</span>(<span class="s">"style.css"</span>)
+	oProj2.<span class="f">addChildText</span>(<span class="s">"app.js"</span>)
+
+	<span class="c"># Expand some nodes by default</span>
+	oRootC.<span class="f">expand</span>()
+	oProgFiles.<span class="f">expand</span>()
+
+	oAppTree1.<span class="f">updateVisibleNodes</span>()
+
+	<span class="c"># Create second tree for demonstration</span>
+	oLblTree2 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">42</span>, <span class="n">4</span>, <span class="n">30</span>, <span class="n">1</span>)
+	oLblTree2.<span class="f">setText</span>(<span class="s">"Organization Chart"</span>)
+	oLblTree2.nFgColor = YELLOW
+
+	oAppTree2 = <span class="k">new</span> <span class="t">TUITreeView</span>(oAppKernel, <span class="n">42</span>, <span class="n">6</span>, <span class="n">32</span>, <span class="n">14</span>)
+
+	<span class="c"># Build organization tree</span>
+	oCeo = oAppTree2.<span class="f">addRootText</span>(<span class="s">"CEO - Person 1"</span>)
+
+	oCto = oCeo.<span class="f">addChildText</span>(<span class="s">"CTO - Person 2"</span>)
+	oDev = oCto.<span class="f">addChildText</span>(<span class="s">"Dev Manager"</span>)
+	oDev.<span class="f">addChildText</span>(<span class="s">"Senior Dev"</span>)
+	oDev.<span class="f">addChildText</span>(<span class="s">"Junior Dev"</span>)
+	oDev.<span class="f">addChildText</span>(<span class="s">"Intern"</span>)
+	oQa = oCto.<span class="f">addChildText</span>(<span class="s">"QA Manager"</span>)
+	oQa.<span class="f">addChildText</span>(<span class="s">"QA Engineer"</span>)
+	oQa.<span class="f">addChildText</span>(<span class="s">"Test Analyst"</span>)
+
+	oCfo = oCeo.<span class="f">addChildText</span>(<span class="s">"CFO - Person 3"</span>)
+	oCfo.<span class="f">addChildText</span>(<span class="s">"Accountant"</span>)
+	oCfo.<span class="f">addChildText</span>(<span class="s">"Financial Analyst"</span>)
+
+	oCoo = oCeo.<span class="f">addChildText</span>(<span class="s">"COO - Person 4"</span>)
+	oHr = oCoo.<span class="f">addChildText</span>(<span class="s">"HR Manager"</span>)
+	oHr.<span class="f">addChildText</span>(<span class="s">"Recruiter"</span>)
+	oOps = oCoo.<span class="f">addChildText</span>(<span class="s">"Operations"</span>)
+	oOps.<span class="f">addChildText</span>(<span class="s">"Support Lead"</span>)
+	oOps.<span class="f">addChildText</span>(<span class="s">"Support Agent"</span>)
+
+	oCeo.<span class="f">expand</span>()
+	oCto.<span class="f">expand</span>()
+
+	oAppTree2.<span class="f">updateVisibleNodes</span>()
+
+	<span class="c"># Add all controls to window</span>
+	oWin.<span class="f">addChild</span>(oLblTitle)
+	oWin.<span class="f">addChild</span>(oLblHelp)
+	oWin.<span class="f">addChild</span>(oAppTree1)
+	oWin.<span class="f">addChild</span>(oLblTree2)
+	oWin.<span class="f">addChild</span>(oAppTree2)
+
+	<span class="c"># Draw window (draws all children automatically)</span>
+	oWin.<span class="f">draw</span>()
+
+	<span class="c"># Status bar (outside window)</span>
+	oAppStatusBar = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">2</span>, <span class="n">25</span>, <span class="n">76</span>, <span class="n">1</span>)
+	oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Tree View Demo - Arrows: Navigate | F4: Switch trees | ESC: Exit"</span>, <span class="n">76</span>))
+	oAppStatusBar.nFgColor = BLACK
+	oAppStatusBar.nBgColor = GREY
+	oAppStatusBar.<span class="f">draw</span>()
+
+	<span class="c"># Focus on first tree</span>
+	oAppTree1.lFocused = <span class="k">true</span>
+
+	<span class="c"># Register trees with EventManager for mouse handling</span>
+	oAppEventManager.<span class="f">registerWidget</span>(oAppTree1)
+	oAppEventManager.<span class="f">registerWidget</span>(oAppTree2)
+	oAppEventManager.<span class="f">setFocus</span>(oAppTree1)
+
+	<span class="c"># Set up keyboard handler for tree-specific navigation</span>
+	oAppEventManager.<span class="f">setOnKeyboard</span>(<span class="k">func</span> <span class="f">oEvent</span> {
+		nKey = oEvent.nKey
+
+		<span class="c"># F4 to switch between trees</span>
+		<span class="k">if</span> nKey = KEY_F4
+			<span class="k">if</span> nAppActiveTree = <span class="n">1</span>
+				nAppActiveTree = <span class="n">2</span>
+				oAppTree1.lFocused = <span class="k">false</span>
+				oAppTree2.lFocused = <span class="k">true</span>
+				oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Organization Chart tree active"</span>, <span class="n">76</span>))
+			<span class="k">else</span>
+				nAppActiveTree = <span class="n">1</span>
+				oAppTree1.lFocused = <span class="k">true</span>
+				oAppTree2.lFocused = <span class="k">false</span>
+				oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"File System tree active"</span>, <span class="n">76</span>))
+			<span class="k">ok</span>
+			oAppStatusBar.<span class="f">draw</span>()
+			oAppTree1.<span class="f">draw</span>()
+			oAppTree2.<span class="f">draw</span>()
+			<span class="k">return</span> <span class="k">true</span>
+		<span class="k">ok</span>
+
+		<span class="c"># Pass keyboard to active tree</span>
+		<span class="k">if</span> nAppActiveTree = <span class="n">1</span>
+			oAppTree1.<span class="f">handleEvent</span>(oEvent)
+			oNode = oAppTree1.<span class="f">getSelectedNode</span>()
+			<span class="k">if</span> oNode != <span class="k">NULL</span>
+				oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Selected: "</span> + oNode.cText, <span class="n">76</span>))
+				oAppStatusBar.<span class="f">draw</span>()
+			<span class="k">ok</span>
+		<span class="k">else</span>
+			oAppTree2.<span class="f">handleEvent</span>(oEvent)
+			oNode = oAppTree2.<span class="f">getSelectedNode</span>()
+			<span class="k">if</span> oNode != <span class="k">NULL</span>
+				oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Selected: "</span> + oNode.cText, <span class="n">76</span>))
+				oAppStatusBar.<span class="f">draw</span>()
+			<span class="k">ok</span>
+		<span class="k">ok</span>
+
+		<span class="k">return</span> <span class="k">true</span>
+	})
+
+	<span class="c"># Set up mouse handler for tree clicking</span>
+	oAppEventManager.<span class="f">setOnMouse</span>(<span class="k">func</span> <span class="f">oEvent</span> {
+		<span class="c"># Check which tree was clicked</span>
+		<span class="k">if</span> oAppTree1.<span class="f">handleEvent</span>(oEvent)
+			<span class="k">if</span> nAppActiveTree != <span class="n">1</span>
+				nAppActiveTree = <span class="n">1</span>
+				oAppTree1.lFocused = <span class="k">true</span>
+				oAppTree2.lFocused = <span class="k">false</span>
+				oAppTree2.<span class="f">draw</span>()
+			<span class="k">ok</span>
+			oNode = oAppTree1.<span class="f">getSelectedNode</span>()
+			<span class="k">if</span> oNode != <span class="k">NULL</span>
+				oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Selected: "</span> + oNode.cText, <span class="n">76</span>))
+				oAppStatusBar.<span class="f">draw</span>()
+			<span class="k">ok</span>
+			<span class="k">return</span> <span class="k">true</span>
+		<span class="k">ok</span>
+
+		<span class="k">if</span> oAppTree2.<span class="f">handleEvent</span>(oEvent)
+			<span class="k">if</span> nAppActiveTree != <span class="n">2</span>
+				nAppActiveTree = <span class="n">2</span>
+				oAppTree1.lFocused = <span class="k">false</span>
+				oAppTree2.lFocused = <span class="k">true</span>
+				oAppTree1.<span class="f">draw</span>()
+			<span class="k">ok</span>
+			oNode = oAppTree2.<span class="f">getSelectedNode</span>()
+			<span class="k">if</span> oNode != <span class="k">NULL</span>
+				oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Selected: "</span> + oNode.cText, <span class="n">76</span>))
+				oAppStatusBar.<span class="f">draw</span>()
+			<span class="k">ok</span>
+			<span class="k">return</span> <span class="k">true</span>
+		<span class="k">ok</span>
+
+		<span class="k">return</span> <span class="k">false</span>
+	})
+
+	<span class="c"># Run event loop</span>
+	oAppEventManager.<span class="f">run</span>()</code></pre></div></details>
+<h3 id="p-samples-test06tabcontrolring">test06_tabcontrol.ring<a class="anchor" href="#p-samples-test06tabcontrolring">#</a></h3>
+<details open class="src"><summary>samples/UsingTUILib/test06_tabcontrol.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingTUILib/test06_tabcontrol.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	TUILib Sample - Tab control with widgets on each page
+*/</span>
+
+<span class="k">load</span> <span class="s">"tuilib.ring"</span>
+
+<span class="c"># Global variables</span>
+oAppKernel = <span class="k">NULL</span>
+oAppEventManager = <span class="k">NULL</span>
+
+oAppKernel = <span class="k">new</span> <span class="t">TUIKernel</span>()
+oAppKernel.<span class="f">clear</span>()
+oAppKernel.<span class="f">enableMouse</span>()
+oAppEventManager = <span class="k">new</span> <span class="t">TUIEventManager</span>(oAppKernel)
+
+runTabsDemo()
+
+oAppKernel.<span class="f">restoreTerminal</span>()
+
+<span class="k">func</span> <span class="f">runTabsDemo</span>
+	<span class="c"># Clear screen with black background to remove any artifacts</span>
+	oAppKernel.<span class="f">setTermColor</span>(WHITE, BLACK)  <span class="c"># White on black</span>
+	oAppKernel.<span class="f">clear</span>()
+
+	<span class="c"># Fill the entire screen with black to ensure no garbage</span>
+	cClearLine = copy(<span class="s">" "</span>, <span class="n">80</span>)
+	<span class="k">for</span> nRow = <span class="n">1</span> <span class="k">to</span> <span class="n">25</span>
+		oAppKernel.<span class="f">printAt</span>(<span class="n">1</span>, nRow, cClearLine)
+	<span class="k">next</span>
+
+	<span class="c"># Create main window</span>
+	oWin = <span class="k">new</span> <span class="t">TUIWindow</span>(oAppKernel, <span class="n">2</span>, <span class="n">2</span>, <span class="n">76</span>, <span class="n">23</span>, <span class="s">"Tab Control Demo - ESC: Exit"</span>)
+	oWin.<span class="f">draw</span>()
+
+	<span class="c"># Create tab control</span>
+	oTabs = <span class="k">new</span> <span class="t">TUITabControl</span>(oAppKernel, <span class="n">4</span>, <span class="n">4</span>, <span class="n">70</span>, <span class="n">16</span>)
+
+	<span class="c"># === Page 1: General Settings ===</span>
+	oPage1 = oTabs.<span class="f">addPage</span>(<span class="s">"General"</span>)
+
+	oLblGeneral = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">60</span>, <span class="n">1</span>)
+	oLblGeneral.nBgColor = BLACK
+	oLblGeneral.<span class="f">setText</span>(<span class="s">"General Settings"</span>)
+	oLblGeneral.nFgColor = YELLOW
+	oPage1.<span class="f">addChild</span>(oLblGeneral, <span class="n">1</span>, <span class="n">0</span>)
+
+	oLblUser = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">15</span>, <span class="n">1</span>)
+	oLblUser.nBgColor = BLACK
+	oLblUser.<span class="f">setText</span>(<span class="s">"Username:"</span>)
+	oLblUser.nFgColor = GREY
+	oPage1.<span class="f">addChild</span>(oLblUser, <span class="n">1</span>, <span class="n">2</span>)
+
+	oTxtUser = <span class="k">new</span> <span class="t">TUITextBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">30</span>, <span class="n">1</span>)
+	oTxtUser.<span class="f">setText</span>(<span class="s">"Admin"</span>)
+	oPage1.<span class="f">addChild</span>(oTxtUser, <span class="n">15</span>, <span class="n">2</span>)
+
+	oLblLang = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">15</span>, <span class="n">1</span>)
+	oLblLang.nBgColor = BLACK
+	oLblLang.<span class="f">setText</span>(<span class="s">"Language:"</span>)
+	oLblLang.nFgColor = GREY
+	oPage1.<span class="f">addChild</span>(oLblLang, <span class="n">1</span>, <span class="n">4</span>)
+
+	oCmbLang = <span class="k">new</span> <span class="t">TUIComboBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">30</span>, <span class="n">1</span>)
+	oCmbLang.<span class="f">addItem</span>(<span class="s">"English"</span>)
+	oCmbLang.<span class="f">addItem</span>(<span class="s">"Spanish"</span>)
+	oCmbLang.<span class="f">addItem</span>(<span class="s">"French"</span>)
+	oCmbLang.<span class="f">addItem</span>(<span class="s">"German"</span>)
+	oCmbLang.<span class="f">addItem</span>(<span class="s">"Arabic"</span>)
+	oPage1.<span class="f">addChild</span>(oCmbLang, <span class="n">15</span>, <span class="n">4</span>)
+
+	oChkAuto = <span class="k">new</span> <span class="t">TUICheckBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">30</span>, <span class="n">1</span>)
+	oChkAuto.cText = <span class="s">"Auto-save enabled"</span>
+	oChkAuto.lChecked = <span class="k">true</span>
+	oPage1.<span class="f">addChild</span>(oChkAuto, <span class="n">1</span>, <span class="n">6</span>)
+
+	oChkNotify = <span class="k">new</span> <span class="t">TUICheckBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">30</span>, <span class="n">1</span>)
+	oChkNotify.cText = <span class="s">"Show notifications"</span>
+	oChkNotify.lChecked = <span class="k">true</span>
+	oPage1.<span class="f">addChild</span>(oChkNotify, <span class="n">1</span>, <span class="n">7</span>)
+
+	<span class="c"># === Page 2: Appearance ===</span>
+	oPage2 = oTabs.<span class="f">addPage</span>(<span class="s">"Appearance"</span>)
+
+	oLblAppear = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">60</span>, <span class="n">1</span>)
+	oLblAppear.nBgColor = BLACK
+	oLblAppear.<span class="f">setText</span>(<span class="s">"Appearance Settings"</span>)
+	oLblAppear.nFgColor = YELLOW
+	oPage2.<span class="f">addChild</span>(oLblAppear, <span class="n">1</span>, <span class="n">0</span>)
+
+	oLblTheme = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">15</span>, <span class="n">1</span>)
+	oLblTheme.nBgColor = BLACK
+	oLblTheme.<span class="f">setText</span>(<span class="s">"Theme:"</span>)
+	oLblTheme.nFgColor = GREY
+	oPage2.<span class="f">addChild</span>(oLblTheme, <span class="n">1</span>, <span class="n">2</span>)
+
+	oLstTheme = <span class="k">new</span> <span class="t">TUIListBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">25</span>, <span class="n">6</span>)
+	oLstTheme.<span class="f">addItem</span>(<span class="s">"Classic Blue"</span>)
+	oLstTheme.<span class="f">addItem</span>(<span class="s">"Dark Mode"</span>)
+	oLstTheme.<span class="f">addItem</span>(<span class="s">"Light Mode"</span>)
+	oLstTheme.<span class="f">addItem</span>(<span class="s">"High Contrast"</span>)
+	oLstTheme.<span class="f">addItem</span>(<span class="s">"Custom"</span>)
+	oLstTheme.nSelectedIndex = <span class="n">1</span>
+	oPage2.<span class="f">addChild</span>(oLstTheme, <span class="n">15</span>, <span class="n">2</span>)
+
+	oChkBold = <span class="k">new</span> <span class="t">TUICheckBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">25</span>, <span class="n">1</span>)
+	oChkBold.cText = <span class="s">"Bold text"</span>
+	oPage2.<span class="f">addChild</span>(oChkBold, <span class="n">1</span>, <span class="n">9</span>)
+
+	oChkLarge = <span class="k">new</span> <span class="t">TUICheckBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">25</span>, <span class="n">1</span>)
+	oChkLarge.cText = <span class="s">"Large fonts"</span>
+	oPage2.<span class="f">addChild</span>(oChkLarge, <span class="n">1</span>, <span class="n">10</span>)
+
+	<span class="c"># === Page 3: Network ===</span>
+	oPage3 = oTabs.<span class="f">addPage</span>(<span class="s">"Network"</span>)
+
+	oLblNetwork = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">60</span>, <span class="n">1</span>)
+	oLblNetwork.nBgColor = BLACK
+	oLblNetwork.<span class="f">setText</span>(<span class="s">"Network Configuration"</span>)
+	oLblNetwork.nFgColor = YELLOW
+	oPage3.<span class="f">addChild</span>(oLblNetwork, <span class="n">1</span>, <span class="n">0</span>)
+
+	oLblHost = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">15</span>, <span class="n">1</span>)
+	oLblHost.nBgColor = BLACK
+	oLblHost.<span class="f">setText</span>(<span class="s">"Host:"</span>)
+	oLblHost.nFgColor = GREY
+	oPage3.<span class="f">addChild</span>(oLblHost, <span class="n">1</span>, <span class="n">2</span>)
+
+	oTxtHost = <span class="k">new</span> <span class="t">TUITextBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">35</span>, <span class="n">1</span>)
+	oTxtHost.<span class="f">setText</span>(<span class="s">"localhost"</span>)
+	oPage3.<span class="f">addChild</span>(oTxtHost, <span class="n">15</span>, <span class="n">2</span>)
+
+	oLblPort = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">15</span>, <span class="n">1</span>)
+	oLblPort.nBgColor = BLACK
+	oLblPort.<span class="f">setText</span>(<span class="s">"Port:"</span>)
+	oLblPort.nFgColor = GREY
+	oPage3.<span class="f">addChild</span>(oLblPort, <span class="n">1</span>, <span class="n">4</span>)
+
+	oTxtPort = <span class="k">new</span> <span class="t">TUITextBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">10</span>, <span class="n">1</span>)
+	oTxtPort.<span class="f">setText</span>(<span class="s">"8080"</span>)
+	oPage3.<span class="f">addChild</span>(oTxtPort, <span class="n">15</span>, <span class="n">4</span>)
+
+	oChkSSL = <span class="k">new</span> <span class="t">TUICheckBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">25</span>, <span class="n">1</span>)
+	oChkSSL.cText = <span class="s">"Use SSL/TLS"</span>
+	oChkSSL.lChecked = <span class="k">true</span>
+	oPage3.<span class="f">addChild</span>(oChkSSL, <span class="n">1</span>, <span class="n">6</span>)
+
+	oChkProxy = <span class="k">new</span> <span class="t">TUICheckBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">25</span>, <span class="n">1</span>)
+	oChkProxy.cText = <span class="s">"Use proxy server"</span>
+	oPage3.<span class="f">addChild</span>(oChkProxy, <span class="n">1</span>, <span class="n">7</span>)
+
+	oBtnTest = <span class="k">new</span> <span class="t">TUIButton</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">18</span>, <span class="n">1</span>)
+	oBtnTest.cText = <span class="s">"Test Connection"</span>
+	oPage3.<span class="f">addChild</span>(oBtnTest, <span class="n">1</span>, <span class="n">10</span>)
+
+	<span class="c"># === Page 4: About ===</span>
+	oPage4 = oTabs.<span class="f">addPage</span>(<span class="s">"About"</span>)
+
+	oLblAbout = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">60</span>, <span class="n">1</span>)
+	oLblAbout.nBgColor = BLACK
+	oLblAbout.<span class="f">setText</span>(<span class="s">"About This Application"</span>)
+	oLblAbout.nFgColor = YELLOW
+	oPage4.<span class="f">addChild</span>(oLblAbout, <span class="n">1</span>, <span class="n">0</span>)
+
+	oLblAppName = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">60</span>, <span class="n">1</span>)
+	oLblAppName.nBgColor = BLACK
+	oLblAppName.<span class="f">setText</span>(<span class="s">"TUILib Demo"</span>)
+	oLblAppName.nFgColor = LIGHTCYAN
+	oPage4.<span class="f">addChild</span>(oLblAppName, <span class="n">1</span>, <span class="n">2</span>)
+
+	oLblVersion = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">60</span>, <span class="n">1</span>)
+	oLblVersion.nBgColor = BLACK
+	oLblVersion.<span class="f">setText</span>(<span class="s">"Version: 1.0.0"</span>)
+	oLblVersion.nFgColor = GREY
+	oPage4.<span class="f">addChild</span>(oLblVersion, <span class="n">1</span>, <span class="n">4</span>)
+
+	oLblAuthor = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">60</span>, <span class="n">1</span>)
+	oLblAuthor.nBgColor = BLACK
+	oLblAuthor.<span class="f">setText</span>(<span class="s">"A comprehensive TUI framework for Ring"</span>)
+	oLblAuthor.nFgColor = GREY
+	oPage4.<span class="f">addChild</span>(oLblAuthor, <span class="n">1</span>, <span class="n">6</span>)
+
+	oLblFeatures = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">60</span>, <span class="n">1</span>)
+	oLblFeatures.nBgColor = BLACK
+	oLblFeatures.<span class="f">setText</span>(<span class="s">"Features:"</span>)
+	oLblFeatures.nFgColor = LIGHTGREEN
+	oPage4.<span class="f">addChild</span>(oLblFeatures, <span class="n">1</span>, <span class="n">8</span>)
+
+	oLblF1 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">55</span>, <span class="n">1</span>)
+	oLblF1.nBgColor = BLACK
+	oLblF1.<span class="f">setText</span>(<span class="s">"- Windows, Buttons, TextBoxes, CheckBoxes"</span>)
+	oLblF1.nFgColor = WHITE
+	oPage4.<span class="f">addChild</span>(oLblF1, <span class="n">3</span>, <span class="n">9</span>)
+
+	oLblF2 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">55</span>, <span class="n">1</span>)
+	oLblF2.nBgColor = BLACK
+	oLblF2.<span class="f">setText</span>(<span class="s">"- ListBox, ComboBox, Grid, Menu"</span>)
+	oLblF2.nFgColor = WHITE
+	oPage4.<span class="f">addChild</span>(oLblF2, <span class="n">3</span>, <span class="n">10</span>)
+
+	oLblF3 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">55</span>, <span class="n">1</span>)
+	oLblF3.nBgColor = BLACK
+	oLblF3.<span class="f">setText</span>(<span class="s">"- TreeView, TabControl, and more!"</span>)
+	oLblF3.nFgColor = WHITE
+	oPage4.<span class="f">addChild</span>(oLblF3, <span class="n">3</span>, <span class="n">11</span>)
+
+	<span class="c"># Draw the tab control (this will draw only active page children)</span>
+	oTabs.<span class="f">draw</span>()
+
+	<span class="c"># Create info label (draw after tabs)</span>
+	oLblHelp = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">4</span>, <span class="n">21</span>, <span class="n">70</span>, <span class="n">1</span>)
+	oLblHelp.nBgColor = BLACK
+	oLblHelp.<span class="f">setText</span>(<span class="s">"F3: Switch tabs | TAB: Navigate controls | Click to focus | ESC: Exit"</span>)
+	oLblHelp.nFgColor = LIGHTGREEN
+	oLblHelp.<span class="f">draw</span>()
+
+	<span class="c"># Status bar</span>
+	oStatusBar = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">2</span>, <span class="n">25</span>, <span class="n">76</span>, <span class="n">1</span>)
+	oStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Tab Control Demo - Active Tab: General"</span>, <span class="n">76</span>))
+	oStatusBar.nFgColor = BLACK
+	oStatusBar.nBgColor = GREY
+	oStatusBar.<span class="f">draw</span>()
+
+	<span class="c"># Configure EventManager for tab-based UI</span>
+	oAppEventManager.<span class="f">clearWidgets</span>()
+	oAppEventManager.<span class="f">setTabControl</span>(oTabs)
+	oAppEventManager.<span class="f">setStatusBar</span>(oStatusBar)
+
+	<span class="c"># Run event loop - EventManager handles everything!</span>
+	oAppEventManager.<span class="f">run</span>()</code></pre></div></details>
+<h3 id="p-samples-test07controlsring">test07_controls.ring<a class="anchor" href="#p-samples-test07controlsring">#</a></h3>
+<details open class="src"><summary>samples/UsingTUILib/test07_controls.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingTUILib/test07_controls.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	TUILib Sample - Progress bars, spinners and scroll bars (with a timer)
+*/</span>
+
+<span class="k">load</span> <span class="s">"tuilib.ring"</span>
+
+<span class="c"># Global variables (used by the event handlers)</span>
+oAppKernel = <span class="k">NULL</span>
+oAppEventManager = <span class="k">NULL</span>
+oAppStatusBar = <span class="k">NULL</span>
+oAppProgress1 = <span class="k">NULL</span>
+oAppProgress2 = <span class="k">NULL</span>
+oAppProgress3 = <span class="k">NULL</span>
+oAppSpinner1 = <span class="k">NULL</span>
+oAppSpinner2 = <span class="k">NULL</span>
+oAppHScroll = <span class="k">NULL</span>
+oAppVScroll = <span class="k">NULL</span>
+oAppLblHValue = <span class="k">NULL</span>
+oAppLblVValue = <span class="k">NULL</span>
+
+oAppKernel = <span class="k">new</span> <span class="t">TUIKernel</span>()
+oAppKernel.<span class="f">clear</span>()
+oAppKernel.<span class="f">enableMouse</span>()
+oAppEventManager = <span class="k">new</span> <span class="t">TUIEventManager</span>(oAppKernel)
+
+runControlsDemo()
+
+oAppKernel.<span class="f">restoreTerminal</span>()
+
+<span class="k">func</span> <span class="f">runControlsDemo</span>
+	<span class="c"># Create main window</span>
+	oWin = <span class="k">new</span> <span class="t">TUIWindow</span>(oAppKernel, <span class="n">2</span>, <span class="n">2</span>, <span class="n">76</span>, <span class="n">23</span>, <span class="s">"Controls Demo - ESC: Exit"</span>)
+
+	<span class="c"># === Progress Bars Section ===</span>
+	oLblProgress = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">4</span>, <span class="n">4</span>, <span class="n">25</span>, <span class="n">1</span>)
+	oLblProgress.<span class="f">setText</span>(<span class="s">"Progress Bars:"</span>)
+	oLblProgress.nFgColor = YELLOW
+
+	<span class="c"># Progress bar 1 - with percentage</span>
+	oLblProg1 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">4</span>, <span class="n">6</span>, <span class="n">15</span>, <span class="n">1</span>)
+	oLblProg1.<span class="f">setText</span>(<span class="s">"Download:"</span>)
+	oLblProg1.nFgColor = GREY
+
+	oAppProgress1 = <span class="k">new</span> <span class="t">TUIProgressBar</span>(oAppKernel, <span class="n">20</span>, <span class="n">6</span>, <span class="n">40</span>, <span class="n">1</span>)
+	oAppProgress1.<span class="f">setValue</span>(<span class="n">75</span>)
+	oAppProgress1.nBarFgColor = LIGHTGREEN  <span class="c"># Green</span>
+
+	<span class="c"># Progress bar 2 - different color</span>
+	oLblProg2 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">4</span>, <span class="n">8</span>, <span class="n">15</span>, <span class="n">1</span>)
+	oLblProg2.<span class="f">setText</span>(<span class="s">"Upload:"</span>)
+	oLblProg2.nFgColor = GREY
+
+	oAppProgress2 = <span class="k">new</span> <span class="t">TUIProgressBar</span>(oAppKernel, <span class="n">20</span>, <span class="n">8</span>, <span class="n">40</span>, <span class="n">1</span>)
+	oAppProgress2.<span class="f">setValue</span>(<span class="n">30</span>)
+	oAppProgress2.nBarFgColor = LIGHTCYAN  <span class="c"># Cyan</span>
+
+	<span class="c"># Progress bar 3 - no percentage</span>
+	oLblProg3 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">4</span>, <span class="n">10</span>, <span class="n">15</span>, <span class="n">1</span>)
+	oLblProg3.<span class="f">setText</span>(<span class="s">"Processing:"</span>)
+	oLblProg3.nFgColor = GREY
+
+	oAppProgress3 = <span class="k">new</span> <span class="t">TUIProgressBar</span>(oAppKernel, <span class="n">20</span>, <span class="n">10</span>, <span class="n">40</span>, <span class="n">1</span>)
+	oAppProgress3.<span class="f">setValue</span>(<span class="n">50</span>)
+	oAppProgress3.lShowPercentage = <span class="k">false</span>
+	oAppProgress3.nBarFgColor = YELLOW  <span class="c"># Yellow</span>
+
+	<span class="c"># === Spinners Section ===</span>
+	oLblSpinners = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">4</span>, <span class="n">12</span>, <span class="n">25</span>, <span class="n">1</span>)
+	oLblSpinners.<span class="f">setText</span>(<span class="s">"Spinners:"</span>)
+	oLblSpinners.nFgColor = YELLOW
+
+	oLblSpin1 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">4</span>, <span class="n">14</span>, <span class="n">15</span>, <span class="n">1</span>)
+	oLblSpin1.<span class="f">setText</span>(<span class="s">"Quantity:"</span>)
+	oLblSpin1.nFgColor = GREY
+
+	oAppSpinner1 = <span class="k">new</span> <span class="t">TUISpinner</span>(oAppKernel, <span class="n">20</span>, <span class="n">14</span>, <span class="n">15</span>, <span class="n">1</span>)
+	oAppSpinner1.<span class="f">setValue</span>(<span class="n">10</span>)
+	oAppSpinner1.<span class="f">setRange</span>(<span class="n">0</span>, <span class="n">100</span>)
+	oAppSpinner1.nStep = <span class="n">1</span>
+
+	oLblSpin2 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">40</span>, <span class="n">14</span>, <span class="n">15</span>, <span class="n">1</span>)
+	oLblSpin2.<span class="f">setText</span>(<span class="s">"Percent:"</span>)
+	oLblSpin2.nFgColor = GREY
+
+	oAppSpinner2 = <span class="k">new</span> <span class="t">TUISpinner</span>(oAppKernel, <span class="n">56</span>, <span class="n">14</span>, <span class="n">15</span>, <span class="n">1</span>)
+	oAppSpinner2.<span class="f">setValue</span>(<span class="n">50</span>)
+	oAppSpinner2.<span class="f">setRange</span>(<span class="n">0</span>, <span class="n">100</span>)
+	oAppSpinner2.nStep = <span class="n">5</span>
+
+	<span class="c"># === Scroll Bars Section ===</span>
+	oLblScrolls = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">4</span>, <span class="n">16</span>, <span class="n">25</span>, <span class="n">1</span>)
+	oLblScrolls.<span class="f">setText</span>(<span class="s">"Scroll Bars:"</span>)
+	oLblScrolls.nFgColor = YELLOW
+
+	<span class="c"># Horizontal scroll bar</span>
+	oLblHScroll = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">4</span>, <span class="n">18</span>, <span class="n">15</span>, <span class="n">1</span>)
+	oLblHScroll.<span class="f">setText</span>(<span class="s">"Horizontal:"</span>)
+	oLblHScroll.nFgColor = GREY
+
+	oAppHScroll = <span class="k">new</span> <span class="t">TUIHScrollBar</span>(oAppKernel, <span class="n">20</span>, <span class="n">18</span>, <span class="n">30</span>, <span class="n">1</span>)
+	oAppHScroll.<span class="f">setValue</span>(<span class="n">25</span>)
+
+	oAppLblHValue = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">52</span>, <span class="n">18</span>, <span class="n">10</span>, <span class="n">1</span>)
+	oAppLblHValue.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Val: 25"</span>, <span class="n">10</span>))
+	oAppLblHValue.nFgColor = WHITE
+
+	<span class="c"># Vertical scroll bar</span>
+	oLblVScroll = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">4</span>, <span class="n">20</span>, <span class="n">15</span>, <span class="n">1</span>)
+	oLblVScroll.<span class="f">setText</span>(<span class="s">"Vertical:"</span>)
+	oLblVScroll.nFgColor = GREY
+
+	oAppVScroll = <span class="k">new</span> <span class="t">TUIVScrollBar</span>(oAppKernel, <span class="n">74</span>, <span class="n">4</span>, <span class="n">1</span>, <span class="n">18</span>)
+	oAppVScroll.<span class="f">setValue</span>(<span class="n">50</span>)
+
+	oAppLblVValue = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">63</span>, <span class="n">20</span>, <span class="n">10</span>, <span class="n">1</span>)
+	oAppLblVValue.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Val: 50"</span>, <span class="n">10</span>))
+	oAppLblVValue.nFgColor = WHITE
+
+	<span class="c"># Info label</span>
+	oLblInfo = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">4</span>, <span class="n">22</span>, <span class="n">70</span>, <span class="n">1</span>)
+	oLblInfo.<span class="f">setText</span>(<span class="s">"TAB: Navigate | Arrows/Click: Adjust | ENTER: Edit spinner | ESC: Exit"</span>)
+	oLblInfo.nFgColor = LIGHTGREEN
+
+	<span class="c"># Add all controls to window</span>
+	oWin.<span class="f">addChild</span>(oLblProgress)
+	oWin.<span class="f">addChild</span>(oLblProg1)
+	oWin.<span class="f">addChild</span>(oAppProgress1)
+	oWin.<span class="f">addChild</span>(oLblProg2)
+	oWin.<span class="f">addChild</span>(oAppProgress2)
+	oWin.<span class="f">addChild</span>(oLblProg3)
+	oWin.<span class="f">addChild</span>(oAppProgress3)
+	oWin.<span class="f">addChild</span>(oLblSpinners)
+	oWin.<span class="f">addChild</span>(oLblSpin1)
+	oWin.<span class="f">addChild</span>(oAppSpinner1)
+	oWin.<span class="f">addChild</span>(oLblSpin2)
+	oWin.<span class="f">addChild</span>(oAppSpinner2)
+	oWin.<span class="f">addChild</span>(oLblScrolls)
+	oWin.<span class="f">addChild</span>(oLblHScroll)
+	oWin.<span class="f">addChild</span>(oAppHScroll)
+	oWin.<span class="f">addChild</span>(oAppLblHValue)
+	oWin.<span class="f">addChild</span>(oLblVScroll)
+	oWin.<span class="f">addChild</span>(oAppVScroll)
+	oWin.<span class="f">addChild</span>(oAppLblVValue)
+	oWin.<span class="f">addChild</span>(oLblInfo)
+
+	<span class="c"># Draw window (draws all children automatically)</span>
+	oWin.<span class="f">draw</span>()
+
+	<span class="c"># Status bar (outside window)</span>
+	oAppStatusBar = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">2</span>, <span class="n">25</span>, <span class="n">76</span>, <span class="n">1</span>)
+	oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Controls Demo - TAB: Navigate controls"</span>, <span class="n">76</span>))
+	oAppStatusBar.nFgColor = BLACK
+	oAppStatusBar.nBgColor = GREY
+	oAppStatusBar.<span class="f">draw</span>()
+
+	<span class="c"># Register widgets for focus navigation</span>
+	oAppEventManager.<span class="f">registerWidget</span>(oAppSpinner1)
+	oAppEventManager.<span class="f">registerWidget</span>(oAppSpinner2)
+	oAppEventManager.<span class="f">registerWidget</span>(oAppHScroll)
+	oAppEventManager.<span class="f">registerWidget</span>(oAppVScroll)
+
+	oAppEventManager.<span class="f">setFocus</span>(oAppSpinner1)
+
+	<span class="c"># Set up keyboard handler</span>
+	oAppEventManager.<span class="f">setOnKeyboard</span>(<span class="k">func</span> <span class="f">oEvent</span> {
+		nKey = oEvent.nKey
+
+		<span class="c"># TAB to switch focus (handled by default, but update status)</span>
+		<span class="k">if</span> nKey = <span class="n">9</span>		<span class="c"># TAB</span>
+			oAppEventManager.<span class="f">focusNext</span>()
+			oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Focused: "</span> + getFocusedControlName(oAppEventManager.oFocusedWidget), <span class="n">76</span>))
+			oAppStatusBar.<span class="f">draw</span>()
+			<span class="k">return</span> <span class="k">true</span>
+		<span class="k">ok</span>
+
+		<span class="c"># Pass to focused widget</span>
+		<span class="k">if</span> oAppEventManager.oFocusedWidget != <span class="k">NULL</span>
+			oAppEventManager.oFocusedWidget.<span class="f">handleEvent</span>(oEvent)
+			updateControlsDisplay()
+		<span class="k">ok</span>
+
+		<span class="k">return</span> <span class="k">true</span>
+	})
+
+	<span class="c"># Set up mouse handler</span>
+	oAppEventManager.<span class="f">setOnMouse</span>(<span class="k">func</span> <span class="f">oEvent</span> {
+		<span class="c"># Check each control</span>
+		<span class="k">if</span> oAppSpinner1.<span class="f">handleEvent</span>(oEvent)
+			oAppEventManager.<span class="f">setFocus</span>(oAppSpinner1)
+		<span class="k">but</span> oAppSpinner2.<span class="f">handleEvent</span>(oEvent)
+			oAppEventManager.<span class="f">setFocus</span>(oAppSpinner2)
+		<span class="k">but</span> oAppHScroll.<span class="f">handleEvent</span>(oEvent)
+			oAppEventManager.<span class="f">setFocus</span>(oAppHScroll)
+		<span class="k">but</span> oAppVScroll.<span class="f">handleEvent</span>(oEvent)
+			oAppEventManager.<span class="f">setFocus</span>(oAppVScroll)
+		<span class="k">ok</span>
+
+		updateControlsDisplay()
+		<span class="k">return</span> <span class="k">true</span>
+	})
+
+	<span class="c"># Set up timer for animation (every 20 iterations = ~200ms)</span>
+	oAppEventManager.<span class="f">setOnTimer</span>(<span class="k">func</span> {
+		<span class="c"># Animate progress1</span>
+		nNewValue = oAppProgress1.<span class="f">getValue</span>() + <span class="n">2</span>
+		<span class="k">if</span> nNewValue &gt; <span class="n">100</span>
+			nNewValue = <span class="n">0</span>
+		<span class="k">ok</span>
+		oAppProgress1.<span class="f">setValue</span>(nNewValue)
+		oAppProgress1.<span class="f">draw</span>()
+
+		<span class="c"># Animate progress3</span>
+		nNewValue = oAppProgress3.<span class="f">getValue</span>() + <span class="n">3</span>
+		<span class="k">if</span> nNewValue &gt; <span class="n">100</span>
+			nNewValue = <span class="n">0</span>
+		<span class="k">ok</span>
+		oAppProgress3.<span class="f">setValue</span>(nNewValue)
+		oAppProgress3.<span class="f">draw</span>()
+
+		<span class="c"># Link spinner1 to progress2</span>
+		oAppProgress2.<span class="f">setValue</span>(oAppSpinner1.<span class="f">getValue</span>())
+		oAppProgress2.<span class="f">draw</span>()
+	}, <span class="n">20</span>)
+
+	<span class="c"># Run event loop</span>
+	oAppEventManager.<span class="f">run</span>()
+
+<span class="k">func</span> <span class="f">getFocusedControlName</span> oWidget
+	<span class="k">if</span> oWidget = <span class="k">NULL</span>
+		<span class="k">return</span> <span class="s">"None"</span>
+	<span class="k">ok</span>
+	<span class="k">switch</span> classname(oWidget)
+	<span class="k">on</span> <span class="s">"tuispinner"</span>
+		<span class="k">return</span> <span class="s">"Spinner"</span>
+	<span class="k">on</span> <span class="s">"tuihscrollbar"</span>
+		<span class="k">return</span> <span class="s">"Horizontal ScrollBar"</span>
+	<span class="k">on</span> <span class="s">"tuivscrollbar"</span>
+		<span class="k">return</span> <span class="s">"Vertical ScrollBar"</span>
+	<span class="k">off</span>
+	<span class="k">return</span> classname(oWidget)
+
+<span class="k">func</span> <span class="f">updateControlsDisplay</span>
+	oAppLblHValue.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Val: "</span> + oAppHScroll.<span class="f">getValue</span>(), <span class="n">10</span>))
+	oAppLblHValue.<span class="f">draw</span>()
+	oAppLblVValue.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Val: "</span> + oAppVScroll.<span class="f">getValue</span>(), <span class="n">10</span>))
+	oAppLblVValue.<span class="f">draw</span>()</code></pre></div></details>
+<h3 id="p-samples-test08menubartabsring">test08_menubar_tabs.ring<a class="anchor" href="#p-samples-test08menubartabsring">#</a></h3>
+<details open class="src"><summary>samples/UsingTUILib/test08_menubar_tabs.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingTUILib/test08_menubar_tabs.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	TUILib Sample - Menu bar and tab control together
+*/</span>
+
+<span class="k">load</span> <span class="s">"tuilib.ring"</span>
+
+<span class="c"># Global variables (used by the event handlers)</span>
+oAppKernel = <span class="k">NULL</span>
+oAppEventManager = <span class="k">NULL</span>
+oAppStatusBar = <span class="k">NULL</span>
+
+oAppKernel = <span class="k">new</span> <span class="t">TUIKernel</span>()
+oAppKernel.<span class="f">clear</span>()
+oAppKernel.<span class="f">enableMouse</span>()
+oAppEventManager = <span class="k">new</span> <span class="t">TUIEventManager</span>(oAppKernel)
+
+runMenuTabsDemo()
+
+oAppKernel.<span class="f">restoreTerminal</span>()
+
+<span class="k">func</span> <span class="f">runMenuTabsDemo</span>
+	<span class="c"># Clear screen</span>
+	oAppKernel.<span class="f">setTermColor</span>(WHITE, BLACK)
+	oAppKernel.<span class="f">clear</span>()
+
+	cClearLine = copy(<span class="s">" "</span>, <span class="n">80</span>)
+	<span class="k">for</span> nRow = <span class="n">1</span> <span class="k">to</span> <span class="n">25</span>
+		oAppKernel.<span class="f">printAt</span>(<span class="n">1</span>, nRow, cClearLine)
+	<span class="k">next</span>
+
+	<span class="c"># Set the default background color for this demo (black)</span>
+	oAppKernel.<span class="f">setDefaultColors</span>(WHITE, BLACK)
+
+	<span class="c"># Clear any previously registered screen widgets</span>
+	oAppKernel.<span class="f">clearScreenWidgets</span>()
+
+	<span class="c"># ========================================</span>
+	<span class="c"># Create Menu Bar at the top</span>
+	<span class="c"># ========================================</span>
+	oMenuBar = <span class="k">new</span> <span class="t">TUIMenuBar</span>(oAppKernel, <span class="n">1</span>, <span class="n">1</span>, <span class="n">80</span>)
+
+	<span class="c"># ===== FILE MENU =====</span>
+	oFileMenu = oMenuBar.<span class="f">createMenu</span>(<span class="s">"File"</span>)
+
+	oFileMenu.<span class="f">addNormalItem</span>(<span class="s">"New"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Creating new document..."</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+N"</span>)
+
+	oFileMenu.<span class="f">addNormalItem</span>(<span class="s">"Open"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Opening file..."</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+O"</span>)
+
+	oFileMenu.<span class="f">addNormalItem</span>(<span class="s">"Save"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Saving file..."</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+S"</span>)
+
+	oFileMenu.<span class="f">addSeparator</span>()
+
+	oFileMenu.<span class="f">addNormalItem</span>(<span class="s">"Exit"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppEventManager.<span class="f">stop</span>()
+	})
+
+	<span class="c"># ===== EDIT MENU =====</span>
+	oEditMenu = oMenuBar.<span class="f">createMenu</span>(<span class="s">"Edit"</span>)
+
+	oEditMenu.<span class="f">addNormalItem</span>(<span class="s">"Undo"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Undo last action"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+Z"</span>)
+
+	oEditMenu.<span class="f">addNormalItem</span>(<span class="s">"Redo"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Redo action"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+Y"</span>)
+
+	oEditMenu.<span class="f">addSeparator</span>()
+
+	oEditMenu.<span class="f">addNormalItem</span>(<span class="s">"Cut"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Cut to clipboard"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+X"</span>)
+
+	oEditMenu.<span class="f">addNormalItem</span>(<span class="s">"Copy"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Copy to clipboard"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+C"</span>)
+
+	oEditMenu.<span class="f">addNormalItem</span>(<span class="s">"Paste"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Paste from clipboard"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+V"</span>)
+
+	<span class="c"># ===== VIEW MENU =====</span>
+	oViewMenu = oMenuBar.<span class="f">createMenu</span>(<span class="s">"View"</span>)
+
+	oViewMenu.<span class="f">addCheckboxItem</span>(<span class="s">"Toolbar"</span>, <span class="k">true</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		<span class="k">if</span> oItem.lChecked
+			oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Toolbar shown"</span>, <span class="n">78</span>))
+		<span class="k">else</span>
+			oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Toolbar hidden"</span>, <span class="n">78</span>))
+		<span class="k">ok</span>
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+
+	oViewMenu.<span class="f">addCheckboxItem</span>(<span class="s">"Status Bar"</span>, <span class="k">true</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		<span class="k">if</span> oItem.lChecked
+			oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Status bar shown"</span>, <span class="n">78</span>))
+		<span class="k">else</span>
+			oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Status bar hidden"</span>, <span class="n">78</span>))
+		<span class="k">ok</span>
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+
+	oViewMenu.<span class="f">addSeparator</span>()
+
+	<span class="c"># Zoom submenu</span>
+	oZoomMenu = <span class="k">new</span> <span class="t">TUIMenu</span>(oAppKernel)
+	oZoomMenu.<span class="f">addNormalItem</span>(<span class="s">"Zoom In"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Zooming in..."</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl++"</span>)
+	oZoomMenu.<span class="f">addNormalItem</span>(<span class="s">"Zoom Out"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Zooming out..."</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+-"</span>)
+	oZoomMenu.<span class="f">addNormalItem</span>(<span class="s">"100%"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Zoom reset to 100%"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"Ctrl+0"</span>)
+
+	oViewMenu.<span class="f">addSubmenu</span>(<span class="s">"Zoom"</span>, oZoomMenu)
+
+	<span class="c"># ===== SETTINGS MENU =====</span>
+	oSettingsMenu = oMenuBar.<span class="f">createMenu</span>(<span class="s">"Settings"</span>)
+
+	oSettingsMenu.<span class="f">addNormalItem</span>(<span class="s">"Preferences"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Opening preferences... (See tabs below!)"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+
+	oSettingsMenu.<span class="f">addNormalItem</span>(<span class="s">"Keyboard Shortcuts"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Showing keyboard shortcuts..."</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+
+	<span class="c"># ===== HELP MENU =====</span>
+	oHelpMenu = oMenuBar.<span class="f">createMenu</span>(<span class="s">"Help"</span>)
+
+	oHelpMenu.<span class="f">addNormalItem</span>(<span class="s">"Documentation"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Opening documentation..."</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	}).<span class="f">setShortcut</span>(<span class="s">"F1"</span>)
+
+	oHelpMenu.<span class="f">addSeparator</span>()
+
+	oHelpMenu.<span class="f">addNormalItem</span>(<span class="s">"About"</span>, <span class="k">func</span> <span class="f">oItem</span> {
+		oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"TUILib - Menu + Tabs Demo"</span>, <span class="n">78</span>))
+		oAppStatusBar.<span class="f">draw</span>()
+	})
+
+	oMenuBar.<span class="f">draw</span>()
+
+	<span class="c"># ========================================</span>
+	<span class="c"># Create Tab Control below the menu bar</span>
+	<span class="c"># ========================================</span>
+	oTabs = <span class="k">new</span> <span class="t">TUITabControl</span>(oAppKernel, <span class="n">2</span>, <span class="n">3</span>, <span class="n">76</span>, <span class="n">18</span>)
+
+	<span class="c"># === Page 1: General Settings ===</span>
+	oPage1 = oTabs.<span class="f">addPage</span>(<span class="s">"General"</span>)
+
+	oLblGeneral = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">60</span>, <span class="n">1</span>)
+	oLblGeneral.nBgColor = BLACK
+	oLblGeneral.<span class="f">setText</span>(<span class="s">"General Settings"</span>)
+	oLblGeneral.nFgColor = YELLOW
+	oPage1.<span class="f">addChild</span>(oLblGeneral, <span class="n">1</span>, <span class="n">0</span>)
+
+	oLblUser = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">15</span>, <span class="n">1</span>)
+	oLblUser.nBgColor = BLACK
+	oLblUser.<span class="f">setText</span>(<span class="s">"Username:"</span>)
+	oLblUser.nFgColor = GREY
+	oPage1.<span class="f">addChild</span>(oLblUser, <span class="n">1</span>, <span class="n">2</span>)
+
+	oTxtUser = <span class="k">new</span> <span class="t">TUITextBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">30</span>, <span class="n">1</span>)
+	oTxtUser.<span class="f">setText</span>(<span class="s">"Admin"</span>)
+	oPage1.<span class="f">addChild</span>(oTxtUser, <span class="n">15</span>, <span class="n">2</span>)
+
+	oLblLang = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">15</span>, <span class="n">1</span>)
+	oLblLang.nBgColor = BLACK
+	oLblLang.<span class="f">setText</span>(<span class="s">"Language:"</span>)
+	oLblLang.nFgColor = GREY
+	oPage1.<span class="f">addChild</span>(oLblLang, <span class="n">1</span>, <span class="n">4</span>)
+
+	oCmbLang = <span class="k">new</span> <span class="t">TUIComboBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">30</span>, <span class="n">1</span>)
+	oCmbLang.<span class="f">addItem</span>(<span class="s">"English"</span>)
+	oCmbLang.<span class="f">addItem</span>(<span class="s">"Spanish"</span>)
+	oCmbLang.<span class="f">addItem</span>(<span class="s">"French"</span>)
+	oCmbLang.<span class="f">addItem</span>(<span class="s">"German"</span>)
+	oCmbLang.<span class="f">addItem</span>(<span class="s">"Arabic"</span>)
+	oPage1.<span class="f">addChild</span>(oCmbLang, <span class="n">15</span>, <span class="n">4</span>)
+
+	oChkAuto = <span class="k">new</span> <span class="t">TUICheckBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">30</span>, <span class="n">1</span>)
+	oChkAuto.cText = <span class="s">"Auto-save enabled"</span>
+	oChkAuto.lChecked = <span class="k">true</span>
+	oPage1.<span class="f">addChild</span>(oChkAuto, <span class="n">1</span>, <span class="n">6</span>)
+
+	oChkNotify = <span class="k">new</span> <span class="t">TUICheckBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">30</span>, <span class="n">1</span>)
+	oChkNotify.cText = <span class="s">"Show notifications"</span>
+	oChkNotify.lChecked = <span class="k">true</span>
+	oPage1.<span class="f">addChild</span>(oChkNotify, <span class="n">1</span>, <span class="n">7</span>)
+
+	oLblInfo1 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">65</span>, <span class="n">1</span>)
+	oLblInfo1.nBgColor = BLACK
+	oLblInfo1.<span class="f">setText</span>(<span class="s">"Configure your general application settings here."</span>)
+	oLblInfo1.nFgColor = LIGHTGREEN
+	oPage1.<span class="f">addChild</span>(oLblInfo1, <span class="n">1</span>, <span class="n">10</span>)
+
+	<span class="c"># === Page 2: Appearance ===</span>
+	oPage2 = oTabs.<span class="f">addPage</span>(<span class="s">"Appearance"</span>)
+
+	oLblAppear = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">60</span>, <span class="n">1</span>)
+	oLblAppear.nBgColor = BLACK
+	oLblAppear.<span class="f">setText</span>(<span class="s">"Appearance Settings"</span>)
+	oLblAppear.nFgColor = YELLOW
+	oPage2.<span class="f">addChild</span>(oLblAppear, <span class="n">1</span>, <span class="n">0</span>)
+
+	oLblTheme = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">15</span>, <span class="n">1</span>)
+	oLblTheme.nBgColor = BLACK
+	oLblTheme.<span class="f">setText</span>(<span class="s">"Theme:"</span>)
+	oLblTheme.nFgColor = GREY
+	oPage2.<span class="f">addChild</span>(oLblTheme, <span class="n">1</span>, <span class="n">2</span>)
+
+	oLstTheme = <span class="k">new</span> <span class="t">TUIListBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">25</span>, <span class="n">6</span>)
+	oLstTheme.<span class="f">addItem</span>(<span class="s">"Classic Blue"</span>)
+	oLstTheme.<span class="f">addItem</span>(<span class="s">"Dark Mode"</span>)
+	oLstTheme.<span class="f">addItem</span>(<span class="s">"Light Mode"</span>)
+	oLstTheme.<span class="f">addItem</span>(<span class="s">"High Contrast"</span>)
+	oLstTheme.<span class="f">addItem</span>(<span class="s">"Custom"</span>)
+	oLstTheme.nSelectedIndex = <span class="n">2</span>
+	oPage2.<span class="f">addChild</span>(oLstTheme, <span class="n">15</span>, <span class="n">2</span>)
+
+	oChkBold = <span class="k">new</span> <span class="t">TUICheckBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">25</span>, <span class="n">1</span>)
+	oChkBold.cText = <span class="s">"Bold text"</span>
+	oPage2.<span class="f">addChild</span>(oChkBold, <span class="n">1</span>, <span class="n">9</span>)
+
+	oChkLarge = <span class="k">new</span> <span class="t">TUICheckBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">25</span>, <span class="n">1</span>)
+	oChkLarge.cText = <span class="s">"Large fonts"</span>
+	oPage2.<span class="f">addChild</span>(oChkLarge, <span class="n">1</span>, <span class="n">10</span>)
+
+	oLblInfo2 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">65</span>, <span class="n">1</span>)
+	oLblInfo2.nBgColor = BLACK
+	oLblInfo2.<span class="f">setText</span>(<span class="s">"Customize the look and feel of your application."</span>)
+	oLblInfo2.nFgColor = LIGHTGREEN
+	oPage2.<span class="f">addChild</span>(oLblInfo2, <span class="n">1</span>, <span class="n">12</span>)
+
+	<span class="c"># === Page 3: Network ===</span>
+	oPage3 = oTabs.<span class="f">addPage</span>(<span class="s">"Network"</span>)
+
+	oLblNetwork = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">60</span>, <span class="n">1</span>)
+	oLblNetwork.nBgColor = BLACK
+	oLblNetwork.<span class="f">setText</span>(<span class="s">"Network Configuration"</span>)
+	oLblNetwork.nFgColor = YELLOW
+	oPage3.<span class="f">addChild</span>(oLblNetwork, <span class="n">1</span>, <span class="n">0</span>)
+
+	oLblHost = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">15</span>, <span class="n">1</span>)
+	oLblHost.nBgColor = BLACK
+	oLblHost.<span class="f">setText</span>(<span class="s">"Host:"</span>)
+	oLblHost.nFgColor = GREY
+	oPage3.<span class="f">addChild</span>(oLblHost, <span class="n">1</span>, <span class="n">2</span>)
+
+	oTxtHost = <span class="k">new</span> <span class="t">TUITextBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">35</span>, <span class="n">1</span>)
+	oTxtHost.<span class="f">setText</span>(<span class="s">"localhost"</span>)
+	oPage3.<span class="f">addChild</span>(oTxtHost, <span class="n">15</span>, <span class="n">2</span>)
+
+	oLblPort = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">15</span>, <span class="n">1</span>)
+	oLblPort.nBgColor = BLACK
+	oLblPort.<span class="f">setText</span>(<span class="s">"Port:"</span>)
+	oLblPort.nFgColor = GREY
+	oPage3.<span class="f">addChild</span>(oLblPort, <span class="n">1</span>, <span class="n">4</span>)
+
+	oTxtPort = <span class="k">new</span> <span class="t">TUITextBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">10</span>, <span class="n">1</span>)
+	oTxtPort.<span class="f">setText</span>(<span class="s">"8080"</span>)
+	oPage3.<span class="f">addChild</span>(oTxtPort, <span class="n">15</span>, <span class="n">4</span>)
+
+	oChkSSL = <span class="k">new</span> <span class="t">TUICheckBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">25</span>, <span class="n">1</span>)
+	oChkSSL.cText = <span class="s">"Use SSL/TLS"</span>
+	oChkSSL.lChecked = <span class="k">true</span>
+	oPage3.<span class="f">addChild</span>(oChkSSL, <span class="n">1</span>, <span class="n">6</span>)
+
+	oChkProxy = <span class="k">new</span> <span class="t">TUICheckBox</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">25</span>, <span class="n">1</span>)
+	oChkProxy.cText = <span class="s">"Use proxy server"</span>
+	oPage3.<span class="f">addChild</span>(oChkProxy, <span class="n">1</span>, <span class="n">7</span>)
+
+	oBtnTest = <span class="k">new</span> <span class="t">TUIButton</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">18</span>, <span class="n">1</span>)
+	oBtnTest.cText = <span class="s">"Test Connection"</span>
+	oPage3.<span class="f">addChild</span>(oBtnTest, <span class="n">1</span>, <span class="n">10</span>)
+
+	oLblInfo3 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">65</span>, <span class="n">1</span>)
+	oLblInfo3.nBgColor = BLACK
+	oLblInfo3.<span class="f">setText</span>(<span class="s">"Configure network and connection settings."</span>)
+	oLblInfo3.nFgColor = LIGHTGREEN
+	oPage3.<span class="f">addChild</span>(oLblInfo3, <span class="n">1</span>, <span class="n">12</span>)
+
+	<span class="c"># === Page 4: About ===</span>
+	oPage4 = oTabs.<span class="f">addPage</span>(<span class="s">"About"</span>)
+
+	oLblAbout = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">60</span>, <span class="n">1</span>)
+	oLblAbout.nBgColor = BLACK
+	oLblAbout.<span class="f">setText</span>(<span class="s">"About This Application"</span>)
+	oLblAbout.nFgColor = YELLOW
+	oPage4.<span class="f">addChild</span>(oLblAbout, <span class="n">1</span>, <span class="n">0</span>)
+
+	oLblAppName = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">60</span>, <span class="n">1</span>)
+	oLblAppName.nBgColor = BLACK
+	oLblAppName.<span class="f">setText</span>(<span class="s">"TUILib - Combined Demo"</span>)
+	oLblAppName.nFgColor = LIGHTCYAN
+	oPage4.<span class="f">addChild</span>(oLblAppName, <span class="n">1</span>, <span class="n">2</span>)
+
+	oLblVersion = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">60</span>, <span class="n">1</span>)
+	oLblVersion.nBgColor = BLACK
+	oLblVersion.<span class="f">setText</span>(<span class="s">"Version: 1.0.0"</span>)
+	oLblVersion.nFgColor = GREY
+	oPage4.<span class="f">addChild</span>(oLblVersion, <span class="n">1</span>, <span class="n">4</span>)
+
+	oLblDesc = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">60</span>, <span class="n">1</span>)
+	oLblDesc.nBgColor = BLACK
+	oLblDesc.<span class="f">setText</span>(<span class="s">"This demo shows Menu Bar and Tab Control together"</span>)
+	oLblDesc.nFgColor = GREY
+	oPage4.<span class="f">addChild</span>(oLblDesc, <span class="n">1</span>, <span class="n">6</span>)
+
+	oLblFeatures = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">60</span>, <span class="n">1</span>)
+	oLblFeatures.nBgColor = BLACK
+	oLblFeatures.<span class="f">setText</span>(<span class="s">"Features demonstrated:"</span>)
+	oLblFeatures.nFgColor = LIGHTGREEN
+	oPage4.<span class="f">addChild</span>(oLblFeatures, <span class="n">1</span>, <span class="n">8</span>)
+
+	oLblF1 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">55</span>, <span class="n">1</span>)
+	oLblF1.nBgColor = BLACK
+	oLblF1.<span class="f">setText</span>(<span class="s">"- Menu bar with submenus and checkboxes"</span>)
+	oLblF1.nFgColor = WHITE
+	oPage4.<span class="f">addChild</span>(oLblF1, <span class="n">3</span>, <span class="n">9</span>)
+
+	oLblF2 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">55</span>, <span class="n">1</span>)
+	oLblF2.nBgColor = BLACK
+	oLblF2.<span class="f">setText</span>(<span class="s">"- Tab control with multiple pages"</span>)
+	oLblF2.nFgColor = WHITE
+	oPage4.<span class="f">addChild</span>(oLblF2, <span class="n">3</span>, <span class="n">10</span>)
+
+	oLblF3 = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">55</span>, <span class="n">1</span>)
+	oLblF3.nBgColor = BLACK
+	oLblF3.<span class="f">setText</span>(<span class="s">"- Various controls on each tab page"</span>)
+	oLblF3.nFgColor = WHITE
+	oPage4.<span class="f">addChild</span>(oLblF3, <span class="n">3</span>, <span class="n">11</span>)
+
+	<span class="c"># Register tabs with kernel for smart redrawing when menus close</span>
+	oAppKernel.<span class="f">registerScreenWidget</span>(oTabs)
+
+	<span class="c"># Draw tabs</span>
+	oTabs.<span class="f">draw</span>()
+
+	<span class="c"># ========================================</span>
+	<span class="c"># Create Help label and Status Bar</span>
+	<span class="c"># ========================================</span>
+	oLblHelp = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">2</span>, <span class="n">22</span>, <span class="n">76</span>, <span class="n">1</span>)
+	oLblHelp.nBgColor = BLACK
+	oLblHelp.<span class="f">setText</span>(<span class="s">"F2/Click: Menu | F3: Switch Tabs | TAB: Navigate | ESC: Exit"</span>)
+	oLblHelp.nFgColor = LIGHTGREEN
+	oLblHelp.<span class="f">draw</span>()
+
+	<span class="c"># Register lblHelp with kernel for smart redrawing</span>
+	oAppKernel.<span class="f">registerScreenWidget</span>(oLblHelp)
+
+	oAppStatusBar = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">1</span>, <span class="n">25</span>, <span class="n">80</span>, <span class="n">1</span>)
+	oAppStatusBar.<span class="f">setText</span>(oAppKernel.<span class="f">fixedWidth</span>(<span class="s">"Menu + Tabs Demo - Click on controls to interact with them"</span>, <span class="n">80</span>))
+	oAppStatusBar.nFgColor = BLACK
+	oAppStatusBar.nBgColor = GREY
+	oAppStatusBar.<span class="f">draw</span>()
+
+	<span class="c"># Configure EventManager for menu + tabs UI</span>
+	oAppEventManager.<span class="f">clearWidgets</span>()
+	oAppEventManager.<span class="f">setMenuBar</span>(oMenuBar)
+	oAppEventManager.<span class="f">setTabControl</span>(oTabs)
+	oAppEventManager.<span class="f">setStatusBar</span>(oAppStatusBar)
+
+	<span class="c"># Run event loop - EventManager handles everything!</span>
+	oAppEventManager.<span class="f">run</span>()</code></pre></div></details>
+<h3 id="p-samples-test09demolauncherring">test09_demo_launcher.ring<a class="anchor" href="#p-samples-test09demolauncherring">#</a></h3>
+<details open class="src"><summary>samples/UsingTUILib/test09_demo_launcher.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingTUILib/test09_demo_launcher.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	TUILib Sample - Demo launcher (runs the other samples)
+*/</span>
+
+<span class="k">load</span> <span class="s">"tuilib.ring"</span>
+
+aDemos = [
+	[<span class="s">"Form Demo"</span>,           <span class="s">"test01_form.ring"</span>],
+	[<span class="s">"Grid/Table Demo"</span>,     <span class="s">"test02_grid.ring"</span>],
+	[<span class="s">"Menu Bar Demo"</span>,       <span class="s">"test03_menubar.ring"</span>],
+	[<span class="s">"Window Manager Demo"</span>, <span class="s">"test04_window_manager.ring"</span>],
+	[<span class="s">"Tree View Demo"</span>,      <span class="s">"test05_treeview.ring"</span>],
+	[<span class="s">"Tab Control Demo"</span>,    <span class="s">"test06_tabcontrol.ring"</span>],
+	[<span class="s">"Controls Demo"</span>,       <span class="s">"test07_controls.ring"</span>],
+	[<span class="s">"Menu + Tabs Demo"</span>,    <span class="s">"test08_menubar_tabs.ring"</span>]
+]
+
+cRing = exefilename()
+<span class="k">if</span> substr(cRing, <span class="s">" "</span>) cRing = <span class="s">'"'</span> + cRing + <span class="s">'"'</span> <span class="k">ok</span>
+chdir(JustFilePath(filename()))
+
+oAppKernel = <span class="k">new</span> <span class="t">TUIKernel</span>()
+nDemos = len(aDemos)
+
+<span class="k">while</span> <span class="k">true</span>
+	drawLauncher()
+	nPressedKey = oAppKernel.<span class="f">getKey</span>()
+	<span class="k">if</span> nPressedKey = <span class="n">57</span> <span class="k">or</span> nPressedKey = <span class="n">27</span>		<span class="c"># '9' or ESC</span>
+		<span class="k">exit</span>
+	<span class="k">ok</span>
+	nChoice = nPressedKey - <span class="n">48</span>			<span class="c"># '1' = 49</span>
+	<span class="k">if</span> nChoice &gt;= <span class="n">1</span> <span class="k">and</span> nChoice &lt;= nDemos
+		oAppKernel.<span class="f">restoreTerminal</span>()
+		system(cRing + <span class="s">" "</span> + aDemos[nChoice][<span class="n">2</span>])
+		oAppKernel = <span class="k">new</span> <span class="t">TUIKernel</span>()
+	<span class="k">ok</span>
+<span class="k">end</span>
+
+oAppKernel.<span class="f">restoreTerminal</span>()
+? <span class="s">"Thank you for trying TUILib!"</span>
+
+<span class="k">func</span> <span class="f">drawLauncher</span>
+	oAppKernel.<span class="f">clear</span>()
+	oAppKernel.<span class="f">setTermColor</span>(WHITE, BLUE)
+	cClearLine = copy(<span class="s">" "</span>, <span class="n">80</span>)
+	<span class="k">for</span> nRow = <span class="n">1</span> <span class="k">to</span> <span class="n">25</span>
+		oAppKernel.<span class="f">printAt</span>(<span class="n">1</span>, nRow, cClearLine)
+	<span class="k">next</span>
+
+	oAppKernel.<span class="f">setTermColor</span>(YELLOW, BLUE)
+	oAppKernel.<span class="f">printAt</span>(<span class="n">25</span>, <span class="n">3</span>, <span class="s">"+------------------------------+"</span>)
+	oAppKernel.<span class="f">printAt</span>(<span class="n">25</span>, <span class="n">4</span>, <span class="s">"|        TUILIB SAMPLES        |"</span>)
+	oAppKernel.<span class="f">printAt</span>(<span class="n">25</span>, <span class="n">5</span>, <span class="s">"+------------------------------+"</span>)
+
+	oAppKernel.<span class="f">setTermColor</span>(WHITE, BLUE)
+	oAppKernel.<span class="f">printAt</span>(<span class="n">25</span>, <span class="n">6</span>, <span class="s">"|                              |"</span>)
+	<span class="k">for</span> nDemo = <span class="n">1</span> <span class="k">to</span> nDemos
+		oAppKernel.<span class="f">printAt</span>(<span class="n">25</span>, <span class="n">6</span> + nDemo, <span class="s">"|   "</span> + oAppKernel.<span class="f">fixedWidth</span>(<span class="s">""</span> + nDemo + <span class="s">". "</span> + aDemos[nDemo][<span class="n">1</span>], <span class="n">27</span>) + <span class="s">"|"</span>)
+	<span class="k">next</span>
+	oAppKernel.<span class="f">printAt</span>(<span class="n">25</span>, <span class="n">7</span> + nDemos, <span class="s">"|                              |"</span>)
+	oAppKernel.<span class="f">printAt</span>(<span class="n">25</span>, <span class="n">8</span> + nDemos, <span class="s">"|   9. Exit                    |"</span>)
+	oAppKernel.<span class="f">printAt</span>(<span class="n">25</span>, <span class="n">9</span> + nDemos, <span class="s">"+------------------------------+"</span>)
+
+	oAppKernel.<span class="f">setTermColor</span>(LIGHTCYAN, BLUE)
+	oAppKernel.<span class="f">printAt</span>(<span class="n">25</span>, <span class="n">11</span> + nDemos, <span class="s">"  Enter choice (1-9): "</span>)
+	oAppKernel.<span class="f">setTermColor</span>(WHITE, BLUE)</code></pre></div></details>
+<div class="pager"><a href="#p-getting-started"><small>Previous</small>Getting started</a><a class="next" href="#p-api-core"><small>Next</small>Kernel and events</a></div>
+<footer class="site">TUILib - Terminal User Interface for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-api-core"><article>
+<h1>Kernel and events</h1><p class="lead">The terminal layer, the event loop and the events.</p>
+<h2 id="p-api-core-constants">Constants<a class="anchor" href="#p-api-core-constants">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Constant</th><th>Value</th><th>Description</th></tr></thead><tbody><tr><td><code>TUI_EVENT_KEYBOARD</code></td><td>"keyboard"</td><td>Keyboard event type (<code>TUIEvent.cType</code>)</td></tr><tr><td><code>TUI_EVENT_MOUSE</code></td><td>"mouse"</td><td>Mouse event type</td></tr><tr><td><code>TUI_MENUITEM_NORMAL</code></td><td>"normal"</td><td>Normal menu item (<code>TUIMenuItem.cItemType</code>)</td></tr><tr><td><code>TUI_MENUITEM_CHECKBOX</code></td><td>"checkbox"</td><td>Check box menu item</td></tr><tr><td><code>TUI_MENUITEM_SEPARATOR</code></td><td>"separator"</td><td>Separator line</td></tr><tr><td><code>TUI_MENUITEM_SUBMENU</code></td><td>"submenu"</td><td>Item that opens a submenu</td></tr><tr><td><code>TUI_MOUSE_PRESS</code></td><td>1</td><td>Mouse button pressed (<code>TUIEvent.nAction</code>)</td></tr><tr><td><code>TUI_MOUSE_RELEASE</code></td><td>2</td><td>Mouse button released</td></tr><tr><td><code>TUI_MOUSE_MOVE</code></td><td>3</td><td>Mouse moved without a button</td></tr><tr><td><code>TUI_MOUSE_DRAG</code></td><td>4</td><td>Mouse moved with a button down</td></tr><tr><td><code>TUI_MOUSE_WHEELUP</code>, <code>TUI_MOUSE_WHEELDOWN</code></td><td>5, 6</td><td>Mouse wheel (Linux/macOS)</td></tr><tr><td><code>TUI_BUTTON_NONE</code>, <code>TUI_BUTTON_LEFT</code>, <code>TUI_BUTTON_RIGHT</code>, <code>TUI_BUTTON_MIDDLE</code></td><td>0, 1, 2, 3</td><td>Mouse button (<code>TUIEvent.nButton</code>)</td></tr><tr><td><code>TUI_KEY_BACKSPACE</code>, <code>TUI_KEY_TAB</code></td><td>8, 9</td><td>Key codes</td></tr><tr><td><code>TUI_ESCAPE_WAIT</code></td><td>30</td><td>Linux/macOS: milliseconds to wait for the rest of an escape sequence before reporting ESC</td></tr></tbody></table></div>
+<h2 id="p-api-core-tuikernel-class">TUIKernel Class<a class="anchor" href="#p-api-core-tuikernel-class">#</a></h2>
+<p>Terminal abstraction layer over RogueUtil. Creating the kernel hides the cursor and disables the echo of typed characters (on Linux/macOS it also switches the terminal to read the keys one by one).</p>
+<h3 id="p-api-core-screen-and-colors">Screen and Colors<a class="anchor" href="#p-api-core-screen-and-colors">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>clear()</code></td><td>Clear the screen</td></tr><tr><td><code>getRows()</code> / <code>getCols()</code></td><td>Terminal size (rows and columns)</td></tr><tr><td><code>gotoXY(nX, nY)</code></td><td>Move the cursor</td></tr><tr><td><code>printAt(nX, nY, cText)</code></td><td>Print text at a position</td></tr><tr><td><code>setTermColor(nFg, nBg)</code></td><td>Set the foreground and background colors (all 16 colors on every platform; on Linux/macOS it sends the ANSI codes because RogueUtil supports only 8 background colors there)</td></tr><tr><td><code>resetTermColor()</code></td><td>Reset the colors</td></tr><tr><td><code>setDefaultColors(nFg, nBg)</code></td><td>Colors used by <code>clearRegion()</code> (default: white on black)</td></tr><tr><td><code>setCursorVisible(lVisible)</code></td><td>Show or hide the cursor</td></tr><tr><td><code>setTitle(cTitle)</code></td><td>Set the console window title</td></tr><tr><td><code>restoreTerminal()</code></td><td>Disable the mouse, clear the screen and restore the colors, cursor, echo and terminal settings (call it before the program ends)</td></tr><tr><td><code>flush()</code></td><td>Send the buffered output to the terminal (Linux/macOS buffer the output; <code>sleep()</code> and the event loops flush it)</td></tr></tbody></table></div>
+<h3 id="p-api-core-drawing">Drawing<a class="anchor" href="#p-api-core-drawing">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>drawRect(nX, nY, nSizeW, nSizeH)</code></td><td>Draw a box using <code>+</code>, <code>-</code> and <code>|</code> (the inside is filled with spaces)</td></tr><tr><td><code>drawBox(nX, nY, nSizeW, nSizeH, nChar)</code></td><td>Draw a box border using one character code</td></tr><tr><td><code>fillRect(nX, nY, nSizeW, nSizeH, nChar)</code></td><td>Fill an area with one character code</td></tr><tr><td><code>fixedWidth(cText, nSize)</code></td><td>Return the text padded with spaces or cut to exactly <code>nSize</code> characters</td></tr><tr><td><code>rectanglesIntersect(nX1, nY1, nW1, nH1, nX2, nY2, nW2, nH2)</code></td><td>Check if two rectangles intersect</td></tr></tbody></table></div>
+<h3 id="p-api-core-keyboard-mouse-and-time">Keyboard, Mouse and Time<a class="anchor" href="#p-api-core-keyboard-mouse-and-time">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>pollEvent()</code></td><td>Return the next keyboard or mouse event (<code>TUIEvent</code>), or <code>NULL</code> if there is no input (doesn't wait)</td></tr><tr><td><code>checkKeyHit()</code></td><td>Return true if input (keyboard or mouse) is waiting</td></tr><tr><td><code>getKey()</code></td><td>Wait for a key and return its code (mouse events are skipped)</td></tr><tr><td><code>getChar()</code> / <code>nbGetch()</code></td><td>RogueUtil <code>getch()</code> and non-blocking <code>getch()</code> (raw bytes; prefer <code>pollEvent()</code>)</td></tr><tr><td><code>waitForKey(cMessage)</code></td><td>Print a message and wait for any key</td></tr><tr><td><code>enableEcho()</code> / <code>disableEcho()</code></td><td>Show or hide the typed characters</td></tr><tr><td><code>enableMouse()</code> / <code>disableMouse()</code></td><td>Enable or disable mouse events (<code>lMouseEnabled</code>); on Linux/macOS this also switches to/from the alternate screen and clears it</td></tr><tr><td><code>sleep(nMilliseconds)</code></td><td>Flush the output and wait</td></tr></tbody></table></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Custom event loop</span>
+<span class="k">while</span> <span class="k">true</span>
+	oAppEvent = oAppKernel.<span class="f">pollEvent</span>()
+	<span class="k">if</span> oAppEvent = <span class="k">NULL</span>
+		oAppKernel.<span class="f">sleep</span>(<span class="n">1</span>)
+		<span class="k">loop</span>
+	<span class="k">ok</span>
+	<span class="k">if</span> oAppEvent.cType = TUI_EVENT_KEYBOARD
+		<span class="k">if</span> oAppEvent.nKey = KEY_ESCAPE <span class="k">exit</span> <span class="k">ok</span>
+	<span class="k">but</span> oAppEvent.nAction = TUI_MOUSE_PRESS <span class="k">and</span> oAppEvent.nButton = TUI_BUTTON_LEFT
+		oAppKernel.<span class="f">printAt</span>(oAppEvent.nX, oAppEvent.nY, <span class="s">"*"</span>)
+	<span class="k">ok</span>
+<span class="k">end</span></code></pre></div>
+<p>On Windows the mouse is read from the console state, and the changes are reported as press, release, move and drag events. On Linux/macOS the terminal sends the keys and the mouse reports as escape sequences: <code>pollEvent()</code> decodes them (function keys, Home/End, Page Up/Down, Insert/Delete, keys with modifiers, and the SGR, urxvt and X10 mouse reports), so mouse movements never reach the widgets as typed keys and unknown sequences are ignored instead of being read as ESC.</p>
+<h3 id="p-api-core-screen-widgets">Screen Widgets<a class="anchor" href="#p-api-core-screen-widgets">#</a></h3>
+<p>Screen widgets are redrawn when a menu closes over them (used by the menu bar).</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>registerScreenWidget(oWidget)</code></td><td>Register a widget</td></tr><tr><td><code>unregisterScreenWidget(oWidget)</code></td><td>Remove a widget</td></tr><tr><td><code>clearScreenWidgets()</code></td><td>Remove all the widgets</td></tr><tr><td><code>clearRegion(nRegionX, nRegionY, nRegionW, nRegionH)</code></td><td>Fill an area with the default background color</td></tr><tr><td><code>redrawRegion(nRegionX, nRegionY, nRegionW, nRegionH)</code></td><td>Redraw the visible screen widgets that intersect an area</td></tr></tbody></table></div>
+<h2 id="p-api-core-tuieventmanager-class">TUIEventManager Class<a class="anchor" href="#p-api-core-tuieventmanager-class">#</a></h2>
+<p>The main event loop. Create it with <code>new TUIEventManager(oKernel)</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>registerWidget(oWidget)</code></td><td>Add a widget to the TAB order and mouse handling</td></tr><tr><td><code>unregisterWidget(oWidget)</code></td><td>Remove a widget</td></tr><tr><td><code>clearWidgets()</code></td><td>Remove all the widgets and clear the focus</td></tr><tr><td><code>setFocus(oWidget)</code></td><td>Focus a widget (<code>NULL</code> to clear the focus)</td></tr><tr><td><code>focusNext()</code></td><td>Move the focus to the next visible, focusable widget</td></tr><tr><td><code>setMenuBar(oMenuBar)</code></td><td>Use a menu bar (F2 or a click opens it); <code>NULL</code> removes it</td></tr><tr><td><code>setTabControl(oTabControl)</code></td><td>Use a tab control (F3 switches pages, TAB moves between the page widgets); <code>NULL</code> removes it</td></tr><tr><td><code>setStatusBar(oLabel)</code></td><td>Use a label as the status bar; <code>NULL</code> removes it</td></tr><tr><td><code>setStatus(cText)</code></td><td>Show a text in the status bar</td></tr><tr><td><code>setOnKeyboard(cHandler)</code></td><td>Custom keyboard handler <code>func oEvent { ... }</code>; return true when the key is handled</td></tr><tr><td><code>setOnMouse(cHandler)</code></td><td>Custom mouse handler (left click), same as <code>setOnKeyboard()</code></td></tr><tr><td><code>setOnTimer(cHandler, nInterval)</code></td><td>Call a handler <code>func { ... }</code> every <code>nInterval</code> loop iterations (each iteration waits at least 1 ms); 0 disables it</td></tr><tr><td><code>addEventListener(cEventType, cHandler)</code></td><td>Call <code>func oEvent { ... }</code> after each event of this type</td></tr><tr><td><code>run()</code></td><td>Run the loop until ESC is pressed (or <code>stop()</code> is called)</td></tr><tr><td><code>stop()</code></td><td>End the loop</td></tr><tr><td><code>drawAll()</code></td><td>Draw the visible widgets, the menu bar, the tab control and the status bar</td></tr><tr><td><code>findWidgetAt(nMouseX, nMouseY)</code></td><td>Return the registered widget at a position (<code>NULL</code> if none)</td></tr></tbody></table></div>
+<p>Only left button presses are clicks (mouse moves and releases are ignored). The loop handles the keys in this order: ESC (removes the focus from a tab page widget, otherwise ends the loop), F2 (menu bar), F3 (next tab page), the custom keyboard handler, TAB (next widget), then the focused widget.</p>
+<p>The <code>oFocusedWidget</code> attribute holds the focused widget.</p>
+<h2 id="p-api-core-tuievent-class">TUIEvent Class<a class="anchor" href="#p-api-core-tuievent-class">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Attribute</th><th>Description</th></tr></thead><tbody><tr><td><code>cType</code></td><td><code>TUI_EVENT_KEYBOARD</code> or <code>TUI_EVENT_MOUSE</code></td></tr><tr><td><code>nKey</code></td><td>Key code (keyboard events)</td></tr><tr><td><code>cChar</code></td><td>Character (keyboard events)</td></tr><tr><td><code>nX</code>, <code>nY</code></td><td>Mouse position</td></tr><tr><td><code>nAction</code></td><td>Mouse action (<code>TUI_MOUSE_*</code>)</td></tr><tr><td><code>nButton</code></td><td>Mouse button (<code>TUI_BUTTON_*</code>)</td></tr><tr><td><code>oTarget</code></td><td>Target widget</td></tr><tr><td><code>vData</code></td><td>Extra data (true for a left click)</td></tr></tbody></table></div>
+<div class="pager"><a href="#p-samples"><small>Previous</small>Samples</a><a class="next" href="#p-api-widgets"><small>Next</small>Widgets</a></div>
+<footer class="site">TUILib - Terminal User Interface for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-api-widgets"><article>
+<h1>Widgets</h1><p class="lead">The base widget and the labels, buttons, text boxes, lists, bars, grid and tree view.</p>
+<h2 id="p-api-widgets-tuiwidget-class">TUIWidget Class<a class="anchor" href="#p-api-widgets-tuiwidget-class">#</a></h2>
+<p>The base class of the widgets: <code>new TUIWidget(oKernel, nX, nY, nWidth, nHeight)</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Attribute</th><th>Description</th></tr></thead><tbody><tr><td><code>nX</code>, <code>nY</code>, <code>nWidth</code>, <code>nHeight</code></td><td>Position and size</td></tr><tr><td><code>cText</code></td><td>Text</td></tr><tr><td><code>nFgColor</code>, <code>nBgColor</code></td><td>Colors (default: white on blue)</td></tr><tr><td><code>lVisible</code></td><td>Visible (default: true)</td></tr><tr><td><code>lEnabled</code></td><td>Enabled (default: true)</td></tr><tr><td><code>lFocused</code></td><td>Has the focus</td></tr><tr><td><code>lFocusable</code></td><td>Can receive the focus (false for labels, rectangles and progress bars)</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>draw()</code></td><td>Draw the widget</td></tr><tr><td><code>handleEvent(oEvent)</code></td><td>Handle a keyboard or mouse event; returns true if handled</td></tr><tr><td><code>setText(cValue)</code></td><td>Set the text (call <code>draw()</code> to show it)</td></tr><tr><td><code>show()</code></td><td>Show and draw the widget</td></tr><tr><td><code>hide()</code></td><td>Hide the widget</td></tr></tbody></table></div>
+<h2 id="p-api-widgets-tuilabel-class">TUILabel Class<a class="anchor" href="#p-api-widgets-tuilabel-class">#</a></h2>
+<p>Single line text, cut to the label width. Labels can't receive the focus.</p>
+<h2 id="p-api-widgets-tuibutton-class">TUIButton Class<a class="anchor" href="#p-api-widgets-tuibutton-class">#</a></h2>
+<p>Activated by Enter, Space or a mouse click.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>setOnClick(cHandler)</code></td><td>Set the click handler <code>func { ... }</code></td></tr><tr><td><code>nNormalFgColor</code>, <code>nNormalBgColor</code></td><td>Colors (black on grey)</td></tr><tr><td><code>nFocusedFgColor</code>, <code>nFocusedBgColor</code></td><td>Colors when focused (white on light blue)</td></tr><tr><td><code>nPressedFgColor</code>, <code>nPressedBgColor</code></td><td>Colors while pressed (white on blue)</td></tr></tbody></table></div>
+<h2 id="p-api-widgets-tuitextbox-class">TUITextBox Class<a class="anchor" href="#p-api-widgets-tuitextbox-class">#</a></h2>
+<p>Single line input. Keys: printable characters, Backspace, Delete, Left, Right, Home, End.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>cText</code></td><td>The text</td></tr><tr><td><code>nCursorPos</code></td><td>Cursor position (0 = before the first character)</td></tr><tr><td><code>nMaxLength</code></td><td>Maximum length (default: 50)</td></tr><tr><td><code>showCursor()</code></td><td>Move the terminal cursor to the text box</td></tr></tbody></table></div>
+<h2 id="p-api-widgets-tuieditbox-class">TUIEditBox Class<a class="anchor" href="#p-api-widgets-tuieditbox-class">#</a></h2>
+<p>Multi-line text editor with scrolling.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>setText(cValue)</code></td><td>Set the text (lines are separated by <code>nl</code>)</td></tr><tr><td><code>getText()</code></td><td>Return the text</td></tr><tr><td><code>setEnterMode(lMovesDown)</code></td><td>true: Enter moves to the next line (default); false: Enter splits the line</td></tr><tr><td><code>aLines</code></td><td>The lines</td></tr><tr><td><code>nCursorX</code>, <code>nCursorY</code></td><td>Cursor column and line (0-based)</td></tr><tr><td><code>nMaxLength</code></td><td>Maximum line length (default: 1000)</td></tr></tbody></table></div>
+<h2 id="p-api-widgets-tuicheckbox-class">TUICheckBox Class<a class="anchor" href="#p-api-widgets-tuicheckbox-class">#</a></h2>
+<p>Toggled by Space, Enter or a mouse click.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>setChecked(lValue)</code></td><td>Check or uncheck (call <code>draw()</code> to show it)</td></tr><tr><td><code>lChecked</code></td><td>Checked state</td></tr></tbody></table></div>
+<h2 id="p-api-widgets-tuilistbox-class">TUIListBox Class<a class="anchor" href="#p-api-widgets-tuilistbox-class">#</a></h2>
+<p>Scrollable list. Keys: Up, Down, Home, End, Page Up, Page Down.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>addItem(cItem)</code></td><td>Add an item</td></tr><tr><td><code>getSelected()</code></td><td>Return the selected item (empty string if none)</td></tr><tr><td><code>aItems</code></td><td>The items</td></tr><tr><td><code>nSelectedIndex</code></td><td>Selected item (1-based, 0 = none)</td></tr></tbody></table></div>
+<h2 id="p-api-widgets-tuicombobox-class">TUIComboBox Class<a class="anchor" href="#p-api-widgets-tuicombobox-class">#</a></h2>
+<p>Selector that shows one item. Up/Down/Home/End change the item; a mouse click selects the next item.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>addItem(cItem)</code></td><td>Add an item</td></tr><tr><td><code>getSelected()</code></td><td>Return the selected item</td></tr><tr><td><code>aItems</code>, <code>nSelectedIndex</code></td><td>The items and the selected item (1-based)</td></tr></tbody></table></div>
+<h2 id="p-api-widgets-tuirectangle-class">TUIRectangle Class<a class="anchor" href="#p-api-widgets-tuirectangle-class">#</a></h2>
+<p>Display-only rectangle.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>setBorderStyle(cStyle)</code></td><td><code>"single"</code> or <code>"double"</code> (<code>+</code>, <code>-</code>, <code>|</code>), <code>"thick"</code> (<code>#</code>), or <code>"none"</code></td></tr><tr><td><code>setFilled(lIsFilled, nChar)</code></td><td>Fill the inside with a character code (<code>NULL</code> keeps the current character)</td></tr><tr><td><code>setCornerChar(nChar)</code></td><td>Character code for the corners (0 = default)</td></tr></tbody></table></div>
+<p>These methods draw the rectangle.</p>
+<h2 id="p-api-widgets-tuiprogressbar-class">TUIProgressBar Class<a class="anchor" href="#p-api-widgets-tuiprogressbar-class">#</a></h2>
+<p>Display-only progress bar: <code>[=====-----] 50%</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>setValue(nNewValue)</code> / <code>getValue()</code></td><td>Value (limited to the range)</td></tr><tr><td><code>setRange(nMin, nMax)</code></td><td>Range (default: 0 to 100)</td></tr><tr><td><code>getPercentage()</code></td><td>Percentage (0 to 100)</td></tr><tr><td><code>lShowPercentage</code></td><td>Show the percentage (default: true)</td></tr><tr><td><code>cFillChar</code>, <code>cEmptyChar</code></td><td>Bar characters (<code>=</code> and <code>-</code>)</td></tr><tr><td><code>nBarFgColor</code>, <code>nBarBgColor</code></td><td>Bar colors</td></tr></tbody></table></div>
+<h2 id="p-api-widgets-tuispinner-class">TUISpinner Class<a class="anchor" href="#p-api-widgets-tuispinner-class">#</a></h2>
+<p>Numeric input: <code>[-] 10 [+]</code>. Keys: Left/<code>-</code> (decrement), Right/<code>+</code> (increment), digits or Enter (edit the value, Enter confirms, ESC cancels).</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>setValue(nNewValue)</code> / <code>getValue()</code></td><td>Value (limited to the range)</td></tr><tr><td><code>setRange(nMin, nMax)</code></td><td>Range (default: 0 to 100)</td></tr><tr><td><code>increment()</code> / <code>decrement()</code></td><td>Change the value by <code>nStep</code></td></tr><tr><td><code>nStep</code></td><td>Step (default: 1)</td></tr></tbody></table></div>
+<h2 id="p-api-widgets-tuihscrollbar-and-tuivscrollbar-classes">TUIHScrollBar and TUIVScrollBar Classes<a class="anchor" href="#p-api-widgets-tuihscrollbar-and-tuivscrollbar-classes">#</a></h2>
+<p>Scroll bars (the horizontal bar is one row high, the vertical bar is one column wide). Keys: arrows, Home, End, Page Up, Page Down; click the arrows or the track.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>setValue(nNewValue)</code> / <code>getValue()</code></td><td>Value (limited to the range)</td></tr><tr><td><code>setRange(nMin, nMax)</code></td><td>Range (default: 0 to 100)</td></tr><tr><td><code>setOnChange(cHandler)</code></td><td>Handler <code>func nValue { ... }</code> called when the value changes</td></tr><tr><td><code>nPageSize</code></td><td>Page Up/Page Down step (default: 10)</td></tr></tbody></table></div>
+<h2 id="p-api-widgets-tuigrid-class">TUIGrid Class<a class="anchor" href="#p-api-widgets-tuigrid-class">#</a></h2>
+<p>Data grid. Keys: arrows, Home, End, Page Up, Page Down, Enter (edit the cell; Enter saves, ESC cancels). A click selects a cell; a click on the selected cell edits it.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>addColumn(cColName, nColWidth)</code></td><td>Add a column</td></tr><tr><td><code>addRow(aRowData)</code></td><td>Add a row (list of strings)</td></tr><tr><td><code>setCell(nRow, nCol, cValue)</code> / <code>getCell(nRow, nCol)</code></td><td>Cell value (0-based indexes)</td></tr><tr><td><code>clearData()</code></td><td>Remove all the rows</td></tr><tr><td><code>nCurrentRow</code>, <code>nCurrentCol</code></td><td>Selected cell (0-based)</td></tr><tr><td><code>lShowHeaders</code>, <code>lShowRowNumbers</code></td><td>Show the column headers and the row numbers (default: true)</td></tr><tr><td><code>lEditable</code></td><td>Allow editing (default: true)</td></tr><tr><td><code>nRowNumberWidth</code></td><td>Row number column width (default: 4)</td></tr><tr><td><code>aColumns</code>, <code>aRows</code></td><td>Columns (<code>[name, width]</code>) and rows</td></tr></tbody></table></div>
+<p>Colors: <code>nGridFgColor</code>, <code>nGridBgColor</code>, <code>nHeaderFgColor</code>, <code>nHeaderBgColor</code>, <code>nSelectedFgColor</code>, <code>nSelectedBgColor</code>, <code>nEditFgColor</code>, <code>nEditBgColor</code>.</p>
+<h2 id="p-api-widgets-tuitreenode-and-tuitreeview-classes">TUITreeNode and TUITreeView Classes<a class="anchor" href="#p-api-widgets-tuitreenode-and-tuitreeview-classes">#</a></h2>
+<p>Tree view. Keys: Up, Down, Left (collapse or go to the parent), Right (expand or go to the first child), Enter/Space (toggle), Home, End, Page Up, Page Down. A click on <code>[+]</code>/<code>[-]</code> toggles a node.</p>
+<div class="tablewrap"><table><thead><tr><th>TUITreeNode Member</th><th>Description</th></tr></thead><tbody><tr><td><code>new TUITreeNode(cText)</code></td><td>Create a node</td></tr><tr><td><code>addChild(oNode)</code></td><td>Add a child node; returns it</td></tr><tr><td><code>addChildText(cText)</code></td><td>Create and add a child node; returns it</td></tr><tr><td><code>hasChildren()</code></td><td>Check if the node has children</td></tr><tr><td><code>expand()</code> / <code>collapse()</code> / <code>toggle()</code></td><td>Expand or collapse the node</td></tr><tr><td><code>expandAll()</code> / <code>collapseAll()</code></td><td>Expand or collapse the node and its descendants</td></tr><tr><td><code>cText</code>, <code>aChildren</code>, <code>oParent</code>, <code>nLevel</code>, <code>lExpanded</code></td><td>Node data</td></tr><tr><td><code>vData</code></td><td>Custom data</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>TUITreeView Member</th><th>Description</th></tr></thead><tbody><tr><td><code>addRootNode(oNode)</code> / <code>addRootText(cText)</code></td><td>Add a root node; returns it</td></tr><tr><td><code>updateVisibleNodes()</code></td><td>Update the tree after changing nodes directly</td></tr><tr><td><code>getSelectedNode()</code></td><td>Return the selected node (<code>NULL</code> if none)</td></tr><tr><td><code>expandAll()</code> / <code>collapseAll()</code></td><td>Expand or collapse all the nodes and draw the tree</td></tr><tr><td><code>nSelectedIndex</code></td><td>Selected node index in the visible nodes (0-based)</td></tr></tbody></table></div>
+<p>Colors: <code>nNodeFgColor</code>, <code>nNodeBgColor</code>, <code>nSelectedFgColor</code>, <code>nSelectedBgColor</code>, <code>nExpanderFgColor</code>.</p>
+<div class="pager"><a href="#p-api-core"><small>Previous</small>Kernel and events</a><a class="next" href="#p-api-containers"><small>Next</small>Windows, tabs and menus</a></div>
+<footer class="site">TUILib - Terminal User Interface for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-api-containers"><article>
+<h1>Windows, tabs and menus</h1><p class="lead">Frames and windows, tab controls, menu bars and the window manager.</p>
+<h2 id="p-api-containers-tuiframe-and-tuiwindow-classes">TUIFrame and TUIWindow Classes<a class="anchor" href="#p-api-containers-tuiframe-and-tuiwindow-classes">#</a></h2>
+<p><code>TUIFrame</code> is a container with a background; <code>TUIWindow</code> adds a border and a title: <code>new TUIWindow(oKernel, nX, nY, nWidth, nHeight, cTitle)</code>.</p>
+<p>Children keep their own screen positions.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addChild(oWidget)</code> / <code>removeChild(oWidget)</code></td><td>Add or remove a child widget</td></tr><tr><td><code>clearChildren()</code></td><td>Remove all the children</td></tr><tr><td><code>draw()</code></td><td>Draw the frame and its visible children</td></tr><tr><td><code>drawBackground()</code></td><td>Draw only the background (<code>TUIFrame</code>)</td></tr><tr><td><code>redrawRegion(nRegionX, nRegionY, nRegionW, nRegionH)</code></td><td>Redraw the background and children inside an area (<code>TUIFrame</code>)</td></tr><tr><td><code>getIntersectingWidgets(nRegionX, nRegionY, nRegionW, nRegionH)</code></td><td>Return the visible children inside an area (<code>TUIFrame</code>)</td></tr></tbody></table></div>
+<p>Attributes: <code>cTitle</code>, <code>nBorderColor</code> (<code>TUIWindow</code>), <code>cBgChar</code> (background character).</p>
+<h2 id="p-api-containers-tuitabcontrol-and-tuitabpage-classes">TUITabControl and TUITabPage Classes<a class="anchor" href="#p-api-containers-tuitabcontrol-and-tuitabpage-classes">#</a></h2>
+<p>Tabbed pages. The tab bar is on the first row; the page content starts two rows below. Keys: Left, Right, Home, End; click a tab to select it.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>addPage(cTitle)</code></td><td>Add a page; returns the <code>TUITabPage</code></td></tr><tr><td><code>removePage(nPageIndex)</code></td><td>Remove a page</td></tr><tr><td><code>setActivePage(nPageIndex)</code></td><td>Select a page (1-based) and draw the control</td></tr><tr><td><code>nextPage()</code> / <code>previousPage()</code></td><td>Select the next/previous page (wraps around)</td></tr><tr><td><code>getActivePage()</code></td><td>Return the active page</td></tr><tr><td><code>TUITabPage.addChild(oWidget, nRelX, nRelY)</code></td><td>Add a widget at a position relative to the page content</td></tr><tr><td><code>TUITabPage.removeChild(oWidget)</code></td><td>Remove a widget</td></tr></tbody></table></div>
+<p>Colors: <code>nTabFgColor</code>, <code>nTabBgColor</code>, <code>nActiveTabFgColor</code>, <code>nActiveTabBgColor</code>, <code>nContentFgColor</code>, <code>nContentBgColor</code>, <code>nBorderFgColor</code>.</p>
+<h2 id="p-api-containers-tuimenubar-tuimenu-and-tuimenuitem-classes">TUIMenuBar, TUIMenu and TUIMenuItem Classes<a class="anchor" href="#p-api-containers-tuimenubar-tuimenu-and-tuimenuitem-classes">#</a></h2>
+<p>Menu bar: <code>new TUIMenuBar(oKernel, nX, nY, nWidth)</code>. Use it with <code>TUIEventManager.setMenuBar()</code>; F2 or a click opens the menus. Keys: arrows, Enter/Space, ESC. Moving the mouse over an open menu selects the item under it.</p>
+<div class="tablewrap"><table><thead><tr><th>TUIMenuBar Method</th><th>Description</th></tr></thead><tbody><tr><td><code>createMenu(cTitle)</code></td><td>Create and add a menu; returns it</td></tr><tr><td><code>addMenu(oMenu)</code></td><td>Add a menu</td></tr><tr><td><code>getMenuByTitle(cTitle)</code></td><td>Return a menu (<code>NULL</code> if not found)</td></tr><tr><td><code>activate()</code> / <code>deactivate()</code></td><td>Select the first menu title / close the menus</td></tr><tr><td><code>openMenu(nMenuIndex)</code> / <code>closeMenu()</code></td><td>Open or close a menu</td></tr><tr><td><code>runMenuLoop()</code></td><td>Handle the keyboard and mouse until the menus close</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>TUIMenu Method</th><th>Description</th></tr></thead><tbody><tr><td><code>new TUIMenu(oKernel)</code></td><td>Create a menu (for submenus)</td></tr><tr><td><code>addNormalItem(cText, cHandler)</code></td><td>Add an item; the handler is <code>func oItem { ... }</code></td></tr><tr><td><code>addCheckboxItem(cText, lChecked, cHandler)</code></td><td>Add a check box item (the handler sees the new <code>oItem.lChecked</code>)</td></tr><tr><td><code>addSeparator()</code></td><td>Add a separator</td></tr><tr><td><code>addSubmenu(cText, oSubmenu)</code></td><td>Add an item that opens a submenu</td></tr><tr><td><code>addItem(oItem)</code></td><td>Add a <code>TUIMenuItem</code></td></tr><tr><td><code>getItemAt(nItemIndex)</code> / <code>getItemById(cID)</code> / <code>getSelectedItem()</code></td><td>Return an item (<code>NULL</code> if not found)</td></tr><tr><td><code>show(nX, nY)</code> / <code>hide()</code></td><td>Show or hide the menu</td></tr></tbody></table></div>
+<p>The <code>add...Item()</code> methods return the new item, so <code>setShortcut()</code> can be chained:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oAppFileMenu = oAppMenuBar.<span class="f">createMenu</span>(<span class="s">"File"</span>)
+oAppFileMenu.<span class="f">addNormalItem</span>(<span class="s">"Save"</span>, <span class="k">func</span> <span class="f">oItem</span> { ? <span class="s">"Save"</span> }).<span class="f">setShortcut</span>(<span class="s">"Ctrl+S"</span>)</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>TUIMenuItem Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setText(cValue)</code></td><td>Item text</td></tr><tr><td><code>setShortcut(cKeys)</code></td><td>Shortcut text shown at the right side (display only)</td></tr><tr><td><code>setChecked(lValue)</code> / <code>toggle()</code></td><td>Check box state</td></tr><tr><td><code>setEnabled(lValue)</code></td><td>Enable or disable the item</td></tr><tr><td><code>setOnClick(cHandler)</code></td><td>Click handler</td></tr><tr><td><code>setSubmenu(oMenu)</code></td><td>Make the item open a submenu</td></tr><tr><td><code>setId(cIDValue)</code></td><td>Identifier (see <code>getItemById()</code>)</td></tr></tbody></table></div>
+<p>The <code>set...()</code> methods and <code>toggle()</code> return <code>self</code>.</p>
+<h2 id="p-api-containers-tuimanagedwindow-and-tuiwindowmanager-classes">TUIManagedWindow and TUIWindowManager Classes<a class="anchor" href="#p-api-containers-tuimanagedwindow-and-tuiwindowmanager-classes">#</a></h2>
+<p>Movable, resizable windows on a desktop. <code>TUIWindowManager</code> has its own loop: drag a title bar to move a window, drag the right edge, bottom edge or the <code>=#</code> corner to resize, click <code>[_]</code>, <code>[O]</code> or <code>[X]</code>, F12 cycles the windows and ESC ends the loop.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oAppWM = <span class="k">new</span> <span class="t">TUIWindowManager</span>(oAppKernel)
+oAppWin = <span class="k">new</span> <span class="t">TUIManagedWindow</span>(oAppKernel, <span class="n">3</span>, <span class="n">3</span>, <span class="n">40</span>, <span class="n">12</span>, <span class="s">"Information"</span>)
+oAppLabel = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">30</span>, <span class="n">1</span>)
+oAppLabel.<span class="f">setText</span>(<span class="s">"Hello"</span>)
+oAppLabel.nBgColor = BLACK
+oAppWin.<span class="f">addChild</span>(oAppLabel, <span class="n">1</span>, <span class="n">0</span>)		<span class="c"># Position relative to the content area</span>
+oAppWM.<span class="f">addWindow</span>(oAppWin)
+oAppWM.<span class="f">run</span>()</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>TUIManagedWindow Member</th><th>Description</th></tr></thead><tbody><tr><td><code>addChild(oWidget, nRelX, nRelY)</code> / <code>removeChild(oWidget)</code></td><td>Add or remove a child widget (TAB moves between them)</td></tr><tr><td><code>setTitle(cTitle)</code></td><td>Window title</td></tr><tr><td><code>minimize()</code> / <code>maximize()</code> / <code>restore()</code> / <code>close()</code></td><td>Window state</td></tr><tr><td><code>getContentX()</code> / <code>getContentY()</code> / <code>getContentWidth()</code> / <code>getContentHeight()</code></td><td>Content area</td></tr><tr><td><code>setOnClose</code>, <code>setOnMinimize</code>, <code>setOnMaximize</code>, <code>setOnRestore</code>, <code>setOnMove</code>, <code>setOnResize</code></td><td>Handlers <code>func oWindow { ... }</code></td></tr><tr><td><code>lShowMinimize</code>, <code>lShowMaximize</code>, <code>lShowClose</code></td><td>Show the title bar buttons (default: true)</td></tr><tr><td><code>nMinWidth</code>, <code>nMinHeight</code></td><td>Minimum size (default: 20 x 6)</td></tr></tbody></table></div>
+<p>Colors: <code>nTitleFgColor</code>, <code>nActiveTitleBgColor</code>, <code>nInactiveTitleBgColor</code>, <code>nBorderFgColor</code>, <code>nBorderBgColor</code>, <code>nContentBgColor</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>TUIWindowManager Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addWindow(oWin)</code> / <code>removeWindow(oWin)</code></td><td>Add a window (on top) or remove it</td></tr><tr><td><code>bringToFront(nWinIndex)</code> / <code>cycleWindows()</code></td><td>Change the window order</td></tr><tr><td><code>getActiveWindow()</code></td><td>Return the top window (<code>NULL</code> if none)</td></tr><tr><td><code>addDesktopWidget(oWidget)</code> / <code>removeDesktopWidget(oWidget)</code></td><td>Widgets drawn on the desktop (title bar, task bar, etc.)</td></tr><tr><td><code>setDesktopColors(nFg, nBg)</code> / <code>setDesktopPattern(cPattern)</code></td><td>Desktop colors and fill pattern</td></tr><tr><td><code>setOnExit(cHandler)</code></td><td>Handler <code>func { ... }</code> called when the loop ends</td></tr><tr><td><code>run()</code> / <code>stop()</code></td><td>Run or end the loop</td></tr><tr><td><code>drawAll()</code></td><td>Draw the desktop and the windows</td></tr></tbody></table></div>
+<div class="pager"><a href="#p-api-widgets"><small>Previous</small>Widgets</a><span></span></div>
+<footer class="site">TUILib - Terminal User Interface for Ring, made with ringdoc.</footer>
+</article></section></main>
+<script>/* a short code block stays on one page; a long one may be split */
+document.querySelectorAll('.code').forEach(function (c) { if (c.offsetHeight < 480) { c.classList.add('keep'); } });</script></body></html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows, tabs and menus · TUILib</title>
+<meta name="description" content="Frames and windows, tab controls, menu bars and the window manager.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">T</span>TUILib<small>Terminal User Interface for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-core.html">Kernel and events</a>
+<a href="api-widgets.html">Widgets</a>
+<a href="api-containers.html" class="cur">Windows, tabs and menus</a>
+</nav>
+<main>
+<article>
+<h1>Windows, tabs and menus</h1><p class="lead">Frames and windows, tab controls, menu bars and the window manager.</p>
+<h2 id="tuiframe-and-tuiwindow-classes">TUIFrame and TUIWindow Classes<a class="anchor" href="#tuiframe-and-tuiwindow-classes">#</a></h2>
+<p><code>TUIFrame</code> is a container with a background; <code>TUIWindow</code> adds a border and a title: <code>new TUIWindow(oKernel, nX, nY, nWidth, nHeight, cTitle)</code>.</p>
+<p>Children keep their own screen positions.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addChild(oWidget)</code> / <code>removeChild(oWidget)</code></td><td>Add or remove a child widget</td></tr><tr><td><code>clearChildren()</code></td><td>Remove all the children</td></tr><tr><td><code>draw()</code></td><td>Draw the frame and its visible children</td></tr><tr><td><code>drawBackground()</code></td><td>Draw only the background (<code>TUIFrame</code>)</td></tr><tr><td><code>redrawRegion(nRegionX, nRegionY, nRegionW, nRegionH)</code></td><td>Redraw the background and children inside an area (<code>TUIFrame</code>)</td></tr><tr><td><code>getIntersectingWidgets(nRegionX, nRegionY, nRegionW, nRegionH)</code></td><td>Return the visible children inside an area (<code>TUIFrame</code>)</td></tr></tbody></table></div>
+<p>Attributes: <code>cTitle</code>, <code>nBorderColor</code> (<code>TUIWindow</code>), <code>cBgChar</code> (background character).</p>
+<h2 id="tuitabcontrol-and-tuitabpage-classes">TUITabControl and TUITabPage Classes<a class="anchor" href="#tuitabcontrol-and-tuitabpage-classes">#</a></h2>
+<p>Tabbed pages. The tab bar is on the first row; the page content starts two rows below. Keys: Left, Right, Home, End; click a tab to select it.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>addPage(cTitle)</code></td><td>Add a page; returns the <code>TUITabPage</code></td></tr><tr><td><code>removePage(nPageIndex)</code></td><td>Remove a page</td></tr><tr><td><code>setActivePage(nPageIndex)</code></td><td>Select a page (1-based) and draw the control</td></tr><tr><td><code>nextPage()</code> / <code>previousPage()</code></td><td>Select the next/previous page (wraps around)</td></tr><tr><td><code>getActivePage()</code></td><td>Return the active page</td></tr><tr><td><code>TUITabPage.addChild(oWidget, nRelX, nRelY)</code></td><td>Add a widget at a position relative to the page content</td></tr><tr><td><code>TUITabPage.removeChild(oWidget)</code></td><td>Remove a widget</td></tr></tbody></table></div>
+<p>Colors: <code>nTabFgColor</code>, <code>nTabBgColor</code>, <code>nActiveTabFgColor</code>, <code>nActiveTabBgColor</code>, <code>nContentFgColor</code>, <code>nContentBgColor</code>, <code>nBorderFgColor</code>.</p>
+<h2 id="tuimenubar-tuimenu-and-tuimenuitem-classes">TUIMenuBar, TUIMenu and TUIMenuItem Classes<a class="anchor" href="#tuimenubar-tuimenu-and-tuimenuitem-classes">#</a></h2>
+<p>Menu bar: <code>new TUIMenuBar(oKernel, nX, nY, nWidth)</code>. Use it with <code>TUIEventManager.setMenuBar()</code>; F2 or a click opens the menus. Keys: arrows, Enter/Space, ESC. Moving the mouse over an open menu selects the item under it.</p>
+<div class="tablewrap"><table><thead><tr><th>TUIMenuBar Method</th><th>Description</th></tr></thead><tbody><tr><td><code>createMenu(cTitle)</code></td><td>Create and add a menu; returns it</td></tr><tr><td><code>addMenu(oMenu)</code></td><td>Add a menu</td></tr><tr><td><code>getMenuByTitle(cTitle)</code></td><td>Return a menu (<code>NULL</code> if not found)</td></tr><tr><td><code>activate()</code> / <code>deactivate()</code></td><td>Select the first menu title / close the menus</td></tr><tr><td><code>openMenu(nMenuIndex)</code> / <code>closeMenu()</code></td><td>Open or close a menu</td></tr><tr><td><code>runMenuLoop()</code></td><td>Handle the keyboard and mouse until the menus close</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>TUIMenu Method</th><th>Description</th></tr></thead><tbody><tr><td><code>new TUIMenu(oKernel)</code></td><td>Create a menu (for submenus)</td></tr><tr><td><code>addNormalItem(cText, cHandler)</code></td><td>Add an item; the handler is <code>func oItem { ... }</code></td></tr><tr><td><code>addCheckboxItem(cText, lChecked, cHandler)</code></td><td>Add a check box item (the handler sees the new <code>oItem.lChecked</code>)</td></tr><tr><td><code>addSeparator()</code></td><td>Add a separator</td></tr><tr><td><code>addSubmenu(cText, oSubmenu)</code></td><td>Add an item that opens a submenu</td></tr><tr><td><code>addItem(oItem)</code></td><td>Add a <code>TUIMenuItem</code></td></tr><tr><td><code>getItemAt(nItemIndex)</code> / <code>getItemById(cID)</code> / <code>getSelectedItem()</code></td><td>Return an item (<code>NULL</code> if not found)</td></tr><tr><td><code>show(nX, nY)</code> / <code>hide()</code></td><td>Show or hide the menu</td></tr></tbody></table></div>
+<p>The <code>add...Item()</code> methods return the new item, so <code>setShortcut()</code> can be chained:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oAppFileMenu = oAppMenuBar.<span class="f">createMenu</span>(<span class="s">"File"</span>)
+oAppFileMenu.<span class="f">addNormalItem</span>(<span class="s">"Save"</span>, <span class="k">func</span> <span class="f">oItem</span> { ? <span class="s">"Save"</span> }).<span class="f">setShortcut</span>(<span class="s">"Ctrl+S"</span>)</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>TUIMenuItem Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setText(cValue)</code></td><td>Item text</td></tr><tr><td><code>setShortcut(cKeys)</code></td><td>Shortcut text shown at the right side (display only)</td></tr><tr><td><code>setChecked(lValue)</code> / <code>toggle()</code></td><td>Check box state</td></tr><tr><td><code>setEnabled(lValue)</code></td><td>Enable or disable the item</td></tr><tr><td><code>setOnClick(cHandler)</code></td><td>Click handler</td></tr><tr><td><code>setSubmenu(oMenu)</code></td><td>Make the item open a submenu</td></tr><tr><td><code>setId(cIDValue)</code></td><td>Identifier (see <code>getItemById()</code>)</td></tr></tbody></table></div>
+<p>The <code>set...()</code> methods and <code>toggle()</code> return <code>self</code>.</p>
+<h2 id="tuimanagedwindow-and-tuiwindowmanager-classes">TUIManagedWindow and TUIWindowManager Classes<a class="anchor" href="#tuimanagedwindow-and-tuiwindowmanager-classes">#</a></h2>
+<p>Movable, resizable windows on a desktop. <code>TUIWindowManager</code> has its own loop: drag a title bar to move a window, drag the right edge, bottom edge or the <code>=#</code> corner to resize, click <code>[_]</code>, <code>[O]</code> or <code>[X]</code>, F12 cycles the windows and ESC ends the loop.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oAppWM = <span class="k">new</span> <span class="t">TUIWindowManager</span>(oAppKernel)
+oAppWin = <span class="k">new</span> <span class="t">TUIManagedWindow</span>(oAppKernel, <span class="n">3</span>, <span class="n">3</span>, <span class="n">40</span>, <span class="n">12</span>, <span class="s">"Information"</span>)
+oAppLabel = <span class="k">new</span> <span class="t">TUILabel</span>(oAppKernel, <span class="n">0</span>, <span class="n">0</span>, <span class="n">30</span>, <span class="n">1</span>)
+oAppLabel.<span class="f">setText</span>(<span class="s">"Hello"</span>)
+oAppLabel.nBgColor = BLACK
+oAppWin.<span class="f">addChild</span>(oAppLabel, <span class="n">1</span>, <span class="n">0</span>)		<span class="c"># Position relative to the content area</span>
+oAppWM.<span class="f">addWindow</span>(oAppWin)
+oAppWM.<span class="f">run</span>()</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>TUIManagedWindow Member</th><th>Description</th></tr></thead><tbody><tr><td><code>addChild(oWidget, nRelX, nRelY)</code> / <code>removeChild(oWidget)</code></td><td>Add or remove a child widget (TAB moves between them)</td></tr><tr><td><code>setTitle(cTitle)</code></td><td>Window title</td></tr><tr><td><code>minimize()</code> / <code>maximize()</code> / <code>restore()</code> / <code>close()</code></td><td>Window state</td></tr><tr><td><code>getContentX()</code> / <code>getContentY()</code> / <code>getContentWidth()</code> / <code>getContentHeight()</code></td><td>Content area</td></tr><tr><td><code>setOnClose</code>, <code>setOnMinimize</code>, <code>setOnMaximize</code>, <code>setOnRestore</code>, <code>setOnMove</code>, <code>setOnResize</code></td><td>Handlers <code>func oWindow { ... }</code></td></tr><tr><td><code>lShowMinimize</code>, <code>lShowMaximize</code>, <code>lShowClose</code></td><td>Show the title bar buttons (default: true)</td></tr><tr><td><code>nMinWidth</code>, <code>nMinHeight</code></td><td>Minimum size (default: 20 x 6)</td></tr></tbody></table></div>
+<p>Colors: <code>nTitleFgColor</code>, <code>nActiveTitleBgColor</code>, <code>nInactiveTitleBgColor</code>, <code>nBorderFgColor</code>, <code>nBorderBgColor</code>, <code>nContentBgColor</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>TUIWindowManager Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addWindow(oWin)</code> / <code>removeWindow(oWin)</code></td><td>Add a window (on top) or remove it</td></tr><tr><td><code>bringToFront(nWinIndex)</code> / <code>cycleWindows()</code></td><td>Change the window order</td></tr><tr><td><code>getActiveWindow()</code></td><td>Return the top window (<code>NULL</code> if none)</td></tr><tr><td><code>addDesktopWidget(oWidget)</code> / <code>removeDesktopWidget(oWidget)</code></td><td>Widgets drawn on the desktop (title bar, task bar, etc.)</td></tr><tr><td><code>setDesktopColors(nFg, nBg)</code> / <code>setDesktopPattern(cPattern)</code></td><td>Desktop colors and fill pattern</td></tr><tr><td><code>setOnExit(cHandler)</code></td><td>Handler <code>func { ... }</code> called when the loop ends</td></tr><tr><td><code>run()</code> / <code>stop()</code></td><td>Run or end the loop</td></tr><tr><td><code>drawAll()</code></td><td>Draw the desktop and the windows</td></tr></tbody></table></div>
+<div class="pager"><a href="api-widgets.html"><small>Previous</small>Widgets</a><span></span></div>
+<footer class="site">TUILib - Terminal User Interface for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

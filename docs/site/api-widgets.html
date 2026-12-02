@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Widgets · TUILib</title>
+<meta name="description" content="The base widget and the labels, buttons, text boxes, lists, bars, grid and tree view.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">T</span>TUILib<small>Terminal User Interface for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-core.html">Kernel and events</a>
+<a href="api-widgets.html" class="cur">Widgets</a>
+<a href="api-containers.html">Windows, tabs and menus</a>
+</nav>
+<main>
+<article>
+<h1>Widgets</h1><p class="lead">The base widget and the labels, buttons, text boxes, lists, bars, grid and tree view.</p>
+<h2 id="tuiwidget-class">TUIWidget Class<a class="anchor" href="#tuiwidget-class">#</a></h2>
+<p>The base class of the widgets: <code>new TUIWidget(oKernel, nX, nY, nWidth, nHeight)</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Attribute</th><th>Description</th></tr></thead><tbody><tr><td><code>nX</code>, <code>nY</code>, <code>nWidth</code>, <code>nHeight</code></td><td>Position and size</td></tr><tr><td><code>cText</code></td><td>Text</td></tr><tr><td><code>nFgColor</code>, <code>nBgColor</code></td><td>Colors (default: white on blue)</td></tr><tr><td><code>lVisible</code></td><td>Visible (default: true)</td></tr><tr><td><code>lEnabled</code></td><td>Enabled (default: true)</td></tr><tr><td><code>lFocused</code></td><td>Has the focus</td></tr><tr><td><code>lFocusable</code></td><td>Can receive the focus (false for labels, rectangles and progress bars)</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>draw()</code></td><td>Draw the widget</td></tr><tr><td><code>handleEvent(oEvent)</code></td><td>Handle a keyboard or mouse event; returns true if handled</td></tr><tr><td><code>setText(cValue)</code></td><td>Set the text (call <code>draw()</code> to show it)</td></tr><tr><td><code>show()</code></td><td>Show and draw the widget</td></tr><tr><td><code>hide()</code></td><td>Hide the widget</td></tr></tbody></table></div>
+<h2 id="tuilabel-class">TUILabel Class<a class="anchor" href="#tuilabel-class">#</a></h2>
+<p>Single line text, cut to the label width. Labels can't receive the focus.</p>
+<h2 id="tuibutton-class">TUIButton Class<a class="anchor" href="#tuibutton-class">#</a></h2>
+<p>Activated by Enter, Space or a mouse click.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>setOnClick(cHandler)</code></td><td>Set the click handler <code>func { ... }</code></td></tr><tr><td><code>nNormalFgColor</code>, <code>nNormalBgColor</code></td><td>Colors (black on grey)</td></tr><tr><td><code>nFocusedFgColor</code>, <code>nFocusedBgColor</code></td><td>Colors when focused (white on light blue)</td></tr><tr><td><code>nPressedFgColor</code>, <code>nPressedBgColor</code></td><td>Colors while pressed (white on blue)</td></tr></tbody></table></div>
+<h2 id="tuitextbox-class">TUITextBox Class<a class="anchor" href="#tuitextbox-class">#</a></h2>
+<p>Single line input. Keys: printable characters, Backspace, Delete, Left, Right, Home, End.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>cText</code></td><td>The text</td></tr><tr><td><code>nCursorPos</code></td><td>Cursor position (0 = before the first character)</td></tr><tr><td><code>nMaxLength</code></td><td>Maximum length (default: 50)</td></tr><tr><td><code>showCursor()</code></td><td>Move the terminal cursor to the text box</td></tr></tbody></table></div>
+<h2 id="tuieditbox-class">TUIEditBox Class<a class="anchor" href="#tuieditbox-class">#</a></h2>
+<p>Multi-line text editor with scrolling.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>setText(cValue)</code></td><td>Set the text (lines are separated by <code>nl</code>)</td></tr><tr><td><code>getText()</code></td><td>Return the text</td></tr><tr><td><code>setEnterMode(lMovesDown)</code></td><td>true: Enter moves to the next line (default); false: Enter splits the line</td></tr><tr><td><code>aLines</code></td><td>The lines</td></tr><tr><td><code>nCursorX</code>, <code>nCursorY</code></td><td>Cursor column and line (0-based)</td></tr><tr><td><code>nMaxLength</code></td><td>Maximum line length (default: 1000)</td></tr></tbody></table></div>
+<h2 id="tuicheckbox-class">TUICheckBox Class<a class="anchor" href="#tuicheckbox-class">#</a></h2>
+<p>Toggled by Space, Enter or a mouse click.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>setChecked(lValue)</code></td><td>Check or uncheck (call <code>draw()</code> to show it)</td></tr><tr><td><code>lChecked</code></td><td>Checked state</td></tr></tbody></table></div>
+<h2 id="tuilistbox-class">TUIListBox Class<a class="anchor" href="#tuilistbox-class">#</a></h2>
+<p>Scrollable list. Keys: Up, Down, Home, End, Page Up, Page Down.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>addItem(cItem)</code></td><td>Add an item</td></tr><tr><td><code>getSelected()</code></td><td>Return the selected item (empty string if none)</td></tr><tr><td><code>aItems</code></td><td>The items</td></tr><tr><td><code>nSelectedIndex</code></td><td>Selected item (1-based, 0 = none)</td></tr></tbody></table></div>
+<h2 id="tuicombobox-class">TUIComboBox Class<a class="anchor" href="#tuicombobox-class">#</a></h2>
+<p>Selector that shows one item. Up/Down/Home/End change the item; a mouse click selects the next item.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>addItem(cItem)</code></td><td>Add an item</td></tr><tr><td><code>getSelected()</code></td><td>Return the selected item</td></tr><tr><td><code>aItems</code>, <code>nSelectedIndex</code></td><td>The items and the selected item (1-based)</td></tr></tbody></table></div>
+<h2 id="tuirectangle-class">TUIRectangle Class<a class="anchor" href="#tuirectangle-class">#</a></h2>
+<p>Display-only rectangle.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>setBorderStyle(cStyle)</code></td><td><code>"single"</code> or <code>"double"</code> (<code>+</code>, <code>-</code>, <code>|</code>), <code>"thick"</code> (<code>#</code>), or <code>"none"</code></td></tr><tr><td><code>setFilled(lIsFilled, nChar)</code></td><td>Fill the inside with a character code (<code>NULL</code> keeps the current character)</td></tr><tr><td><code>setCornerChar(nChar)</code></td><td>Character code for the corners (0 = default)</td></tr></tbody></table></div>
+<p>These methods draw the rectangle.</p>
+<h2 id="tuiprogressbar-class">TUIProgressBar Class<a class="anchor" href="#tuiprogressbar-class">#</a></h2>
+<p>Display-only progress bar: <code>[=====-----] 50%</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>setValue(nNewValue)</code> / <code>getValue()</code></td><td>Value (limited to the range)</td></tr><tr><td><code>setRange(nMin, nMax)</code></td><td>Range (default: 0 to 100)</td></tr><tr><td><code>getPercentage()</code></td><td>Percentage (0 to 100)</td></tr><tr><td><code>lShowPercentage</code></td><td>Show the percentage (default: true)</td></tr><tr><td><code>cFillChar</code>, <code>cEmptyChar</code></td><td>Bar characters (<code>=</code> and <code>-</code>)</td></tr><tr><td><code>nBarFgColor</code>, <code>nBarBgColor</code></td><td>Bar colors</td></tr></tbody></table></div>
+<h2 id="tuispinner-class">TUISpinner Class<a class="anchor" href="#tuispinner-class">#</a></h2>
+<p>Numeric input: <code>[-] 10 [+]</code>. Keys: Left/<code>-</code> (decrement), Right/<code>+</code> (increment), digits or Enter (edit the value, Enter confirms, ESC cancels).</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>setValue(nNewValue)</code> / <code>getValue()</code></td><td>Value (limited to the range)</td></tr><tr><td><code>setRange(nMin, nMax)</code></td><td>Range (default: 0 to 100)</td></tr><tr><td><code>increment()</code> / <code>decrement()</code></td><td>Change the value by <code>nStep</code></td></tr><tr><td><code>nStep</code></td><td>Step (default: 1)</td></tr></tbody></table></div>
+<h2 id="tuihscrollbar-and-tuivscrollbar-classes">TUIHScrollBar and TUIVScrollBar Classes<a class="anchor" href="#tuihscrollbar-and-tuivscrollbar-classes">#</a></h2>
+<p>Scroll bars (the horizontal bar is one row high, the vertical bar is one column wide). Keys: arrows, Home, End, Page Up, Page Down; click the arrows or the track.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>setValue(nNewValue)</code> / <code>getValue()</code></td><td>Value (limited to the range)</td></tr><tr><td><code>setRange(nMin, nMax)</code></td><td>Range (default: 0 to 100)</td></tr><tr><td><code>setOnChange(cHandler)</code></td><td>Handler <code>func nValue { ... }</code> called when the value changes</td></tr><tr><td><code>nPageSize</code></td><td>Page Up/Page Down step (default: 10)</td></tr></tbody></table></div>
+<h2 id="tuigrid-class">TUIGrid Class<a class="anchor" href="#tuigrid-class">#</a></h2>
+<p>Data grid. Keys: arrows, Home, End, Page Up, Page Down, Enter (edit the cell; Enter saves, ESC cancels). A click selects a cell; a click on the selected cell edits it.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>addColumn(cColName, nColWidth)</code></td><td>Add a column</td></tr><tr><td><code>addRow(aRowData)</code></td><td>Add a row (list of strings)</td></tr><tr><td><code>setCell(nRow, nCol, cValue)</code> / <code>getCell(nRow, nCol)</code></td><td>Cell value (0-based indexes)</td></tr><tr><td><code>clearData()</code></td><td>Remove all the rows</td></tr><tr><td><code>nCurrentRow</code>, <code>nCurrentCol</code></td><td>Selected cell (0-based)</td></tr><tr><td><code>lShowHeaders</code>, <code>lShowRowNumbers</code></td><td>Show the column headers and the row numbers (default: true)</td></tr><tr><td><code>lEditable</code></td><td>Allow editing (default: true)</td></tr><tr><td><code>nRowNumberWidth</code></td><td>Row number column width (default: 4)</td></tr><tr><td><code>aColumns</code>, <code>aRows</code></td><td>Columns (<code>[name, width]</code>) and rows</td></tr></tbody></table></div>
+<p>Colors: <code>nGridFgColor</code>, <code>nGridBgColor</code>, <code>nHeaderFgColor</code>, <code>nHeaderBgColor</code>, <code>nSelectedFgColor</code>, <code>nSelectedBgColor</code>, <code>nEditFgColor</code>, <code>nEditBgColor</code>.</p>
+<h2 id="tuitreenode-and-tuitreeview-classes">TUITreeNode and TUITreeView Classes<a class="anchor" href="#tuitreenode-and-tuitreeview-classes">#</a></h2>
+<p>Tree view. Keys: Up, Down, Left (collapse or go to the parent), Right (expand or go to the first child), Enter/Space (toggle), Home, End, Page Up, Page Down. A click on <code>[+]</code>/<code>[-]</code> toggles a node.</p>
+<div class="tablewrap"><table><thead><tr><th>TUITreeNode Member</th><th>Description</th></tr></thead><tbody><tr><td><code>new TUITreeNode(cText)</code></td><td>Create a node</td></tr><tr><td><code>addChild(oNode)</code></td><td>Add a child node; returns it</td></tr><tr><td><code>addChildText(cText)</code></td><td>Create and add a child node; returns it</td></tr><tr><td><code>hasChildren()</code></td><td>Check if the node has children</td></tr><tr><td><code>expand()</code> / <code>collapse()</code> / <code>toggle()</code></td><td>Expand or collapse the node</td></tr><tr><td><code>expandAll()</code> / <code>collapseAll()</code></td><td>Expand or collapse the node and its descendants</td></tr><tr><td><code>cText</code>, <code>aChildren</code>, <code>oParent</code>, <code>nLevel</code>, <code>lExpanded</code></td><td>Node data</td></tr><tr><td><code>vData</code></td><td>Custom data</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>TUITreeView Member</th><th>Description</th></tr></thead><tbody><tr><td><code>addRootNode(oNode)</code> / <code>addRootText(cText)</code></td><td>Add a root node; returns it</td></tr><tr><td><code>updateVisibleNodes()</code></td><td>Update the tree after changing nodes directly</td></tr><tr><td><code>getSelectedNode()</code></td><td>Return the selected node (<code>NULL</code> if none)</td></tr><tr><td><code>expandAll()</code> / <code>collapseAll()</code></td><td>Expand or collapse all the nodes and draw the tree</td></tr><tr><td><code>nSelectedIndex</code></td><td>Selected node index in the visible nodes (0-based)</td></tr></tbody></table></div>
+<p>Colors: <code>nNodeFgColor</code>, <code>nNodeBgColor</code>, <code>nSelectedFgColor</code>, <code>nSelectedBgColor</code>, <code>nExpanderFgColor</code>.</p>
+<div class="pager"><a href="api-core.html"><small>Previous</small>Kernel and events</a><a class="next" href="api-containers.html"><small>Next</small>Windows, tabs and menus</a></div>
+<footer class="site">TUILib - Terminal User Interface for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

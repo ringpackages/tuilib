@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · TUILib</title>
+<meta name="description" content="Windows, widgets, menus, a data grid, a tree view and a window manager that run inside the console.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">T</span>TUILib<small>Terminal User Interface for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html" class="cur">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-core.html">Kernel and events</a>
+<a href="api-widgets.html">Widgets</a>
+<a href="api-containers.html">Windows, tabs and menus</a>
+</nav>
+<main>
+<article>
+
+<h2 id="introduction">Introduction<a class="anchor" href="#introduction">#</a></h2>
+<p>TUILib is a Terminal User Interface (TUI) library written in Ring. It provides windows, widgets, menus, tab pages, a data grid, a tree view and a window manager that run inside the console.</p>
+<p>It uses the RogueUtil extension (distributed with Ring) for the screen, colors, keyboard and mouse, and works on Windows, Linux, and macOS (in terminals that support xterm mouse reporting, such as GNOME Terminal, Konsole, xterm, iTerm2 and Terminal.app).</p>
+<h2 id="features">Features<a class="anchor" href="#features">#</a></h2>
+<ul><li>Event manager with keyboard focus (TAB), mouse clicks, custom handlers and a timer</li><li>Widgets: label, button, text box, multi-line edit box, check box, list box, combo box, rectangle</li><li>Progress bar, spinner, horizontal and vertical scroll bars</li><li>Data grid with column headers, row numbers and in-place cell editing</li><li>Tree view with expandable nodes</li><li>Tab control with child widgets on each page</li><li>Menu bar with drop-down menus, shortcuts, check box items, separators and nested submenus</li><li>Window manager: movable, resizable windows with minimize, maximize and close buttons</li><li>Mouse support (click to focus, select, drag and resize, menu hover)</li><li>The same keyboard and mouse events on Windows, Linux and macOS (<code>TUIKernel.pollEvent()</code>)</li><li>Redraws only the changed parts of the screen to reduce flicker</li></ul>
+<h2 id="where-to-go-next">Where to go next<a class="anchor" href="#where-to-go-next">#</a></h2>
+<ul><li><a href="getting-started.html">Getting started</a>: install, screenshots, the first program and notes.</li><li><a href="samples.html">Samples</a>: the 9 programs of the package.</li><li>API reference: <a href="api-core.html">Kernel and events</a>, <a href="api-widgets.html">Widgets</a>, <a href="api-containers.html">Windows, tabs and menus</a>.</li></ul>
+<h2 id="license">License<a class="anchor" href="#license">#</a></h2>
+<p>MIT License.</p>
+<div class="pager"><span></span><a class="next" href="getting-started.html"><small>Next</small>Getting started</a></div>
+<footer class="site">TUILib - Terminal User Interface for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
